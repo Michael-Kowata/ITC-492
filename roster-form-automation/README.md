@@ -7,8 +7,10 @@ Status: minimal Apps Script scaffold. A Sheets menu opens a sidebar with two
 resource-link fields, local screenshot preview, and input-format checks.
 Cloud Vision OCR is wired to the sidebar; the owner reports successful live output.
 One owner-supplied sample matches 18/19 reference display rows exactly; timing
-and broader evaluation remain pending. Permission
-verification, output roster generation, and Form copying remain unimplemented.
+and broader evaluation remain pending. Approved-roster output creation is now
+implemented for #13. The owner confirmed two-student creation, intended folder,
+repeat-call reuse, stale-approval rejection and unchanged prior output. Production
+Form copying remains unimplemented.
 Editable staging-sheet review and approval were owner-tested successfully.
 The owner also confirmed compact review and three-image batches work. Only the
 latest exact-overlap skipping change awaits live confirmation; broader failure
@@ -30,19 +32,27 @@ operation. See [review evidence and limitations](../docs/roster-review-acceptanc
    containing `src/Sidebar.html`.
    Add a script file named `Review` containing `src/Review.gs`.
    Add a script file named `Batch` containing `src/Batch.gs`.
+   Add a script file named `Output` containing `src/Output.gs`.
 3. In project settings, enable showing `appsscript.json`; replace its contents
    with `src/appsscript.json`. Save the project and reload the spreadsheet.
 4. Select Roster Forms > Open setup and authorize if prompted.
 5. Supply a template editor link, a folder link, and 1-3 fictional screenshots.
    Select Extract and add screenshots. Images are processed sequentially and
    a draft is created or extended automatically. Template/folder permissions
-   are not checked yet. No student Forms or separate output spreadsheet are created.
+   are not checked during OCR. After correcting and approving the review, use
+   Create output roster for the separate spreadsheet; no student Forms are created.
+   Follow the [two-student output test](../docs/output-roster-trial.md).
+
+For a standard linked Cloud project, enable **Google Drive API** in Cloud Console
+before output creation. The owner resolved an API-enablement permission error
+this way; project-level permission to enable APIs differs from folder access.
 
 This is developer setup for a bound script, not the final instructor installation
-experience. No web-app deployment or Drive service is needed. OCR uses the
+experience. No web-app deployment is needed. Output uses the built-in Drive and
+Forms services; OCR uses the
 executing user's OAuth token, not an API key. Link the script to your configured
 standard Cloud project with billing and Vision API enabled. The manifest now
-requests `cloud-platform`, `script.external_request`, and `spreadsheets.currentonly`
+requests `cloud-platform`, `script.external_request`, full `spreadsheets`, `drive`, and `forms`
 in addition to sidebar access. Save all five source files, run `showSidebar` in the editor to authorize
 the new scopes, then reopen the sidebar in Sheets. If your OAuth consent setup
 is in testing, ensure your account is an allowed test user.

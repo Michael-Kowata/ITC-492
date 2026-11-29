@@ -61,6 +61,8 @@
     <p id="reviewIssueCount" role="status" aria-live="polite">No review loaded.</p>
     <label><input id="confirmApproval" type="checkbox"> I checked names, attendance, exclusions, and possible overlaps. Included matching names are distinct students.</label>
     <button id="approveReview" type="button" disabled>Approve roster</button>
+    <button id="createOutput" type="button" disabled>Create output roster</button>
+    <p><a id="outputLink" target="_blank" rel="noopener" hidden>Open output roster</a></p>
     <details id="reviewIssuesPanel">
       <summary id="reviewIssuesLabel">Errors and overlap warnings (0)</summary>
       <div class="review-scroll" tabindex="0" role="region" aria-labelledby="reviewIssuesLabel">
@@ -85,6 +87,7 @@
       let batch = [];
       let batchTarget = null;
       let reviewValid = false;
+      let reviewApproved = false;
       function showReview(result) {
         document.getElementById('setupPanel').open = false;
         document.getElementById('reviewNamesPanel').open = false;
@@ -98,6 +101,9 @@
         reviewSignature = result.signature;
         activeReviewId = result.sheetId;
         reviewValid = !result.errors.length && !result.approved;
+        reviewApproved = result.approved && !result.errors.length;
+        document.getElementById('createOutput').disabled = !reviewApproved;
+        document.getElementById('outputLink').hidden = true;
         document.getElementById('confirmApproval').checked = false;
         document.getElementById('approveReview').disabled = true;
         const online = result.entries.filter(function (entry) { return entry.attendance === 'Online'; }).length;
@@ -127,6 +133,9 @@
         if (busy) return;
         busy = true;
         reviewValid = false;
+        reviewApproved = false;
+        document.getElementById('createOutput').disabled = true;
+        document.getElementById('outputLink').hidden = true;
         document.getElementById('approveReview').disabled = true;
         document.getElementById('extract').disabled = true;
         status.textContent = 'Updating review...';
@@ -144,7 +153,7 @@
             document.getElementById('reviewNamesPanel').open = false;
             document.getElementById('confirmApproval').checked = false;
           } else showReview(result);
-          finish('Review updated. No student Forms or output spreadsheet created.');
+          finish('Review updated. Existing outputs are unchanged.');
         }).withFailureHandler(function (error) { finish(error.message || 'Could not update review. Retry.'); });
         if (method === 'approve') runner.approveRoster(argument);
         else if (method === 'cancel') runner.cancelRosterReview();
@@ -165,6 +174,25 @@
         document.getElementById('extract').disabled = false;
         status.textContent = message;
       }
+
+      document.getElementById('createOutput').addEventListener('click', function () {
+        if (busy || !reviewApproved) return;
+        if (!window.confirm('Create an output roster from the approved students? No student Forms will be created.')) return;
+        busy = true;
+        document.getElementById('createOutput').disabled = true;
+        document.getElementById('outputLink').hidden = true;
+        status.textContent = 'Creating output roster...';
+        google.script.run.withSuccessHandler(function (result) {
+          const link = document.getElementById('outputLink');
+          link.href = result.url; link.hidden = false;
+          document.getElementById('createOutput').disabled = false;
+          finish('Output roster ready: ' + result.count + ' students. Form links await Form creation.');
+        }).withFailureHandler(function (error) {
+          reviewApproved = false;
+          finish(error.message || 'Could not create output. Refresh the review before continuing.');
+        }).createOutputRoster(reviewSignature, document.getElementById('template').value.trim(),
+          document.getElementById('folder').value.trim());
+      });
 
       function inputError(template, folder, file) {
         if (!/^https:\/\/docs\.google\.com\/forms\/d\/(?!e\/)[\w-]+\/edit(?:[?#].*)?$/.test(template)) {

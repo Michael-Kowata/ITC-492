@@ -226,7 +226,7 @@ function cancelRosterReview() {
     Object.keys(props.getProperties()).filter(function (key) { return key.indexOf('processedUpload_') === 0; })
       .forEach(function (key) { props.deleteProperty(key); });
     reviewProperties_().deleteProperty('reviewSheet');
-    return 'Review canceled. Its sheet remains for your records; no Forms or output spreadsheet were created.';
+    return 'Review canceled. Its sheet and any previously created outputs are retained.';
   });
 }
 
