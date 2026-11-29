@@ -64,6 +64,14 @@ add sharing permissions. Production Form copying/publication remains #14.
 
 ## Evidence
 
+## Final Acceptance: November 29, 2026
+
+The owner confirmed completion of the final acceptance review and merged PR #49
+into M4 (8e4a330); M4 was subsequently integrated into main through PR #51
+(7974236). This records acceptance of #13's output-roster scope. It does not
+claim additional individually reported test results beyond the evidence below.
+Student Form creation and link population remain #14; recovery remains M5.
+
 Owner reports recorded November 28, 2026:
 
 | Check | Result |
@@ -77,8 +85,9 @@ These are owner-reported passes, not independent reruns. Exact deployed revision
 execution times, and screenshots were not supplied. Row order, hidden-ID uniqueness,
 blank link cells, sidebar-reopen reuse, and changed-settings behavior after
 reapproval were not separately confirmed live. Broader/full-roster and failure
-recovery testing are not implied by the two-student result. #13 remains open
-pending final criteria review, finishing commit, and integration.
+recovery testing are not implied by the two-student result. The November 29
+acceptance supersedes the earlier pending final-review status; finishing-record
+publication and issue closure are tracked separately.
 
 Mocked tests cover approval guards, ordering/IDs, repeated calls, changed settings,
 preflight errors, partial/ambiguous failure, edits during creation, and retained
