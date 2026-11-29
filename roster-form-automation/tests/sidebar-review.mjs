@@ -20,6 +20,7 @@ const review = { signature: 'test', sheetId: 1, sheetName: 'Review', errors: [],
   excluded: 0, inPerson: 0, approved: false,
   entries: Array.from({ length: 300 }, (_, i) => ({ name: 'Student ' + i, attendance: 'Online', source: 'sample.png' })) };
 showReview(review);
+check(elements.createOutput.disabled === true, 'unapproved roster cannot create output');
 check(elements.reviewNames.children.length === 300, 'all entries retained');
 check(elements.reviewNamesPanel.open === false, 'large preview collapsed');
 check(elements.setupPanel.open === false, 'setup collapses during review');
@@ -38,6 +39,8 @@ elements.confirmApproval.checked = true;
 elements.confirmApproval.handlers.change.call(elements.confirmApproval);
 check(elements.approveReview.disabled === true, 'errors still block approval');
 showReview({ ...review, approved: true });
+check(elements.createOutput.disabled === false, 'approved roster can request output');
+check(elements.outputLink.hidden === true, 'refresh does not retain stale output link');
 check(elements.confirmApproval.checked === false, 'refresh resets confirmation');
 check(elements.approveReview.disabled === true, 'approved roster not reapproved');
 console.log(checks + ' compact sidebar assertions passed (mock DOM; not visual verification).');
