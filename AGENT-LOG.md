@@ -1,5 +1,27 @@
 # Agent Log
 
+## 2026-11-28: Output Roster Owner Verification (#13)
+
+- Recorded owner-confirmed two-student output in the intended folder, pending
+  statuses, same-file reuse, stale-approval rejection, and unchanged old output.
+- Added missing standard-project Drive API enablement setup and the reported
+  blocker/resolution. Updated paper, README and trial evidence without claiming
+  hidden-ID, full-roster, or live partial-failure checks. Prepared draft PR and
+  issue update; no final acceptance or closure claimed.
+- Documentation whitespace checked; previously run 211 main-app mocked assertions
+  are prior evidence, not new live tests. No PDF build claimed.
+
+## 2026-11-28: Approved Roster Output First Test (#13)
+
+- Added main-app Output.gs, sidebar creation action/link, expanded manifest scopes,
+  and accurate cancellation messaging. Snapshot approval, IDs/order, and template
+  title; record output ID and block duplicate/ambiguous retries. No Forms created.
+- Added mocked output tests and live two-student checklist. Unrelated untracked
+  final-bundle/munger files left untouched. Manual Apps Script deployment and
+  live acceptance remain pending; local runtime uses injected V8, not native Node.
+- Existing mock suites and new output checks passed; documentation whitespace
+  checked. No live Google writes, browser screenshot or PDF compilation claimed.
+
 ## 2026-11-25: Roster Review Acceptance Evidence (#12)
 
 - Recorded owner-confirmed correction/exclusion totals, warning-only duplicate

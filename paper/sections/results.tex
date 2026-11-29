@@ -60,6 +60,22 @@ acceptance smoke checks, not independent inspection of hidden row identities
 or a comprehensive accessibility audit. Exact deployment/browser details and
 timings were not supplied; no screen-reader or general usability result is inferred.
 
+\subsection{Approved Roster Output Prototype}
+On November 28, a production-path prototype was added to create a separate
+spreadsheet from approved review entries. It retains entry IDs, reviewed names,
+attendance and in-person-first ordering, with empty Form links and pending
+statuses. Recorded output IDs prevent duplicate creation on repeated calls;
+ambiguous or partial failures require inspection rather than automatic retry.
+Mocked checks cover approval guards and failure cases. The owner encountered
+a Drive API enablement permission error, enabled the API in the linked Cloud
+project, and then confirmed creation of a two-student spreadsheet in the intended
+folder with names and pending statuses. Repeated creation returned the same
+spreadsheet. Editing the approved review caused rejection of stale approval,
+while the existing output remained unchanged. These are owner-reported results;
+exact deployed revision and timing were not supplied. Hidden-ID inspection,
+full-roster output testing, and live partial-failure recovery are not established
+by these checks. No production student Forms are created by this prototype.
+
 \subsection{Google Integration Trial Status}
 A separate two-student Google integration sandbox was implemented on November
 13, 2026. It creates test copies and a roster, records verification observations,
