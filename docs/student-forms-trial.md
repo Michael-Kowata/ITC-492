@@ -98,6 +98,21 @@ GitHub #14 is closed following finishing commit 1a6b7ed and merged PR #53.
 
 ## Owner Acceptance Checklist
 
+### M5 Respondent-Access Follow-Up (#15)
+
+On November 29, the owner confirmed that an account representative of a student
+could open the roster link and submit the Form. This supplements the earlier
+owner-confirmed student/link mapping with respondent-access evidence. The owner
+subsequently confirmed that every link in the small test roster opened and matched
+its corresponding generated Form using the student-representative account.
+This completes #15's focused live acceptance check. The account's domain/category
+was not specified; no credentials or private URLs are recorded, and universal
+access across account policies is not inferred. This documentation-only finishing
+record supports issue closure; PR integration is tracked separately. No new
+implementation was required for this result.
+
+### Main-Application Checklist
+
 1. Approve two fictional students, including `Riley Carter - IP` as In-person,
    and create their output roster using a test template titled `OSHA Final Exam`.
 2. Select Create student Forms. Confirm two distinct Forms in the run's subfolder
