@@ -24,7 +24,7 @@ The owner also confirmed that the output-sheet link corresponds to the Form
 created in Drive.
 The owner completed the [focused acceptance checks](../docs/student-forms-trial.md),
 including distinct copies for equal names and graceful stale-approval rejection.
-Commit, hosted CI and PR integration remain pending for #14.
+PR #53 merged as 29ed977 with passing hosted CI; #14 is closed.
 New runs place Form copies in a `Student Forms - <template title>` subfolder while the
 output spreadsheet stays in the selected destination. Existing runs keep their
 original location. The owner confirmed copies are located in the subfolder.
