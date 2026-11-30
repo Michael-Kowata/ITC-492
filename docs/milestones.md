@@ -24,7 +24,7 @@ attention; any scope or date changes must be recorded explicitly.
 | M1 | Scope and project foundation | 2026-09-14 | 2026-10-28 | Completed; actual end |
 | M2 | Design and technology trials | 2026-10-29 | 2026-11-04 | Closed November 15; hosted CI verified November 20 |
 | M3 | Screenshot extraction and review | 2026-11-05 | 2026-11-11 | Closed on GitHub |
-| M4 | Sheet and individual form creation | 2026-11-12 | 2026-11-18 | #13 closed; #14 live acceptance complete, integration pending; logs/presentation open |
+| M4 | Sheet and individual form creation | 2026-11-12 | 2026-11-18 | Completed November 29; historical target retained |
 | M5 | Link matching and recovery | 2026-11-19 | 2026-11-25 | Planned |
 | M6 | Evaluation and documentation | 2026-11-26 | 2026-12-02 | Planned |
 | M7 | Final delivery | 2026-12-03 | 2026-12-07 | Planned |
@@ -36,6 +36,11 @@ upload and staging-tab approval. M4-M5 create output forms and correct links
 with recovery. M6 evaluates behavior, and M7 completes the paper and release.
 
 ## Change History
+
+November 29 closeout: #13/#14 closed; PR #53 merged as 29ed977 with passing
+push/PR CI. Wiki weeks 7/8 record no work logged after historical review. Owner
+clarified only proposal and final talks are required; #36 is removed from scope,
+not delivered. M4 actual completion is November 29; December 7 remains final delivery.
 
 November 29 checkpoint: GitHub confirms M3 closed and M4 open. Owner completed
 focused #14 live acceptance, including publication, response isolation, names,
@@ -97,12 +102,13 @@ the revised milestone windows do not redefine those weeks. Add dated progress
 entries for continued work after the semester rather than backdating old entries.
 
 The proposal presentation was scheduled for September 28 and later reported
-successful; its actual delivery date was not separately supplied. Progress and
-final presentation dates must be confirmed independently of development targets.
+successful; its actual delivery date was not separately supplied. Only proposal
+and final talks are required per the November 29 clarification. Confirm the final
+presentation date independently of development targets.
 
 ## Live Tracking
 
 [GitHub Milestones](https://github.com/Michael-Kowata/ITC-492/milestones) hold
 current dates and issue status. Milestone branches are created or updated from
 main before work begins and deleted after completion. M1 is closed and its
-branch has been removed. M2 and M3 are closed; M4 integration and reporting are next.
+branch has been removed. M2-M4 are complete; M5 link matching and recovery are next.

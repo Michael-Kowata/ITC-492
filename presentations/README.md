@@ -1,7 +1,8 @@
 # Presentations
 
-Plan proposal (weeks 1-2), progress (weeks 7-8), and final (weeks 13-14)
-presentations. Confirm actual dates with the course calendar.
+Only proposal and final presentations are required, per the owner's November 29
+clarification. Progress presentation #36 is no longer required, not delivered.
+Confirm the final presentation date with the course calendar.
 
 Create a directory per talk containing its outline or slides and a README
 recording date, audience, demonstrated commit, repository navigation order,

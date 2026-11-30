@@ -1,5 +1,17 @@
 # Agent Log
 
+## 2026-11-29: M4 Closeout
+
+- Owner requested M4 closure and clarified two presentations, proposal and final.
+  Progress presentation #36 is removed from scope, not claimed delivered.
+- Reviewed repository history for October 5-18: no commits in those windows.
+  Wiki weeks 7/8 record no work logged, without claiming no offline activity.
+- Updated Wiki Home/Results/Timeline, repository milestone status, presentation
+  guidance, acceptance status and paper. #14 merged via PR #53 as 29ed977 with
+  passing hosted checks. M4 historical due date and December 7 final target retained.
+- Documentation-only; whitespace checked. No runtime tests or LaTeX build rerun.
+  Remaining work: M5 recovery/link evaluation and later evaluation/final delivery.
+
 ## 2026-11-29: Student-Forms Integration Preparation (#14)
 
 - Owner requested commit and push after documentation/paper updates. Codex

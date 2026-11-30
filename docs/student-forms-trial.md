@@ -1,7 +1,7 @@
 # Student Form Copies (#14)
 
 Implemented November 29, 2026 on `task/14-student-forms`. Focused live acceptance
-checks completed by owner report; commit, hosted CI and PR integration remain pending.
+checks completed by owner report; PR #53 merged as 29ed977 with passing hosted CI.
 Use fictional students and a private test template, not an active class exam.
 
 ## Setup and Behavior
@@ -94,7 +94,7 @@ graceful handling; no Forms were created and the existing output stayed unchange
 This completes the focused live acceptance checklist for #14. Broader account-type
 coverage, interrupted-run recovery and scale evaluation remain limitations, not
 claims established by these checks. Earlier sandbox results remain separate evidence.
-GitHub closure still requires the finishing commit, PR review and hosted checks.
+GitHub #14 is closed following finishing commit 1a6b7ed and merged PR #53.
 
 ## Owner Acceptance Checklist
 
