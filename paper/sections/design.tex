@@ -59,7 +59,8 @@ receive stable IDs; duplicate display names remain separate. Approval stores a
 document-scoped snapshot only after comparing the current roster with the preview
 fingerprint. Changes invalidate approval. Cancellation retains the staging tab
 but clears active approval. The owner confirmed the original review works; it does
-not yet create Forms or implement generation recovery.
+not itself generate Forms. The subsequent output and copy steps now implement
+generation, while broader recovery remains deferred.
 
 Initial scaffold source files include \texttt{Code.gs} for the menu and sidebar,
 \texttt{Sidebar.html} for the upload interface, and \texttt{appsscript.json}
@@ -84,10 +85,19 @@ execution-limit and independent-account validation remain open.
 
 \subsection{Configuration and Student Access}
 The template and destination folder are the two required configuration inputs.
-The proposed default places both form copies and the output roster in the
-destination folder. Each approved run retains a snapshot of the resolved resource
-identifiers and access policy so retries do not use changed sidebar settings.
+The output roster stays in the selected destination; new Form copies go into a
+dedicated subfolder. Both visible names use the template title without run IDs.
+Internal run and entry IDs remain the identity keys, so equal display names do
+not merge distinct resources. Each approved run retains resolved resource IDs
+and the template title so retries do not use changed sidebar settings.
 The original template remains unchanged.
+
+The main application creates one copy per request, retaining its ID before
+configuration. Copies are configured while closed, then published automatically
+after approval checks. Publication and response acceptance are checked before
+writing the link and status. A persisted configured phase avoids reconfiguring
+a published copy during retries. Completed copies are reused without mutation;
+ambiguous creation outcomes stop for inspection instead of blind recopying.
 
 The design distinguishes form creation, publication/response settings, and
 verified respondent access. Respondents are non-traditional OSHA-course learners;

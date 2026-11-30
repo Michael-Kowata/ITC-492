@@ -23,8 +23,8 @@ attention; any scope or date changes must be recorded explicitly.
 | --- | --- | --- | --- | --- |
 | M1 | Scope and project foundation | 2026-09-14 | 2026-10-28 | Completed; actual end |
 | M2 | Design and technology trials | 2026-10-29 | 2026-11-04 | Closed November 15; hosted CI verified November 20 |
-| M3 | Screenshot extraction and review | 2026-11-05 | 2026-11-11 | Initial OCR path implemented; review pending |
-| M4 | Sheet and individual form creation | 2026-11-12 | 2026-11-18 | Planned |
+| M3 | Screenshot extraction and review | 2026-11-05 | 2026-11-11 | Closed on GitHub |
+| M4 | Sheet and individual form creation | 2026-11-12 | 2026-11-18 | #13 closed; #14 live acceptance complete, integration pending; logs/presentation open |
 | M5 | Link matching and recovery | 2026-11-19 | 2026-11-25 | Planned |
 | M6 | Evaluation and documentation | 2026-11-26 | 2026-12-02 | Planned |
 | M7 | Final delivery | 2026-12-03 | 2026-12-07 | Planned |
@@ -36,6 +36,12 @@ upload and staging-tab approval. M4-M5 create output forms and correct links
 with recovery. M6 evaluates behavior, and M7 completes the paper and release.
 
 ## Change History
+
+November 29 checkpoint: GitHub confirms M3 closed and M4 open. Owner completed
+focused #14 live acceptance, including publication, response isolation, names,
+links and edge cases. Commit/PR integration and hosted CI remain required. M4
+also retains open weekly logs #27/#28 and progress presentation #36. Historical
+due dates are unchanged; December 7 remains final delivery. No backdated work claimed.
 
 November 20 follow-up: billing resolved; checkpoint push/PR and merged-main CI
 now pass. M2 closed November 15 with owner acceptance and a hosted CI exception
@@ -99,4 +105,4 @@ final presentation dates must be confirmed independently of development targets.
 [GitHub Milestones](https://github.com/Michael-Kowata/ITC-492/milestones) hold
 current dates and issue status. Milestone branches are created or updated from
 main before work begins and deleted after completion. M1 is closed and its
-branch has been removed. M2 is closed; M3 acceptance review is next.
+branch has been removed. M2 and M3 are closed; M4 integration and reporting are next.

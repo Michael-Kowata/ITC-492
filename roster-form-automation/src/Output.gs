@@ -51,7 +51,7 @@ function createOutputRoster(signature, templateUrl, folderUrl) {
     // Reserve before creation: an ambiguous create failure must never be blindly retried.
     props.setProperty(key, JSON.stringify(state));
     try {
-      var book = SpreadsheetApp.create('Student roster - ' + title + ' - ' + state.runId.slice(0, 8));
+      var book = SpreadsheetApp.create('Student roster - ' + title);
       state.id = book.getId();
       props.setProperty(key, JSON.stringify(state));
       DriveApp.getFileById(state.id).moveTo(folder);

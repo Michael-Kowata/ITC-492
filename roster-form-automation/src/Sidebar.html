@@ -62,6 +62,7 @@
     <label><input id="confirmApproval" type="checkbox"> I checked names, attendance, exclusions, and possible overlaps. Included matching names are distinct students.</label>
     <button id="approveReview" type="button" disabled>Approve roster</button>
     <button id="createOutput" type="button" disabled>Create output roster</button>
+    <button id="createForms" type="button" disabled>Create student Forms</button>
     <p><a id="outputLink" target="_blank" rel="noopener" hidden>Open output roster</a></p>
     <details id="reviewIssuesPanel">
       <summary id="reviewIssuesLabel">Errors and overlap warnings (0)</summary>
@@ -103,6 +104,7 @@
         reviewValid = !result.errors.length && !result.approved;
         reviewApproved = result.approved && !result.errors.length;
         document.getElementById('createOutput').disabled = !reviewApproved;
+        document.getElementById('createForms').disabled = !reviewApproved;
         document.getElementById('outputLink').hidden = true;
         document.getElementById('confirmApproval').checked = false;
         document.getElementById('approveReview').disabled = true;
@@ -135,6 +137,7 @@
         reviewValid = false;
         reviewApproved = false;
         document.getElementById('createOutput').disabled = true;
+        document.getElementById('createForms').disabled = true;
         document.getElementById('outputLink').hidden = true;
         document.getElementById('approveReview').disabled = true;
         document.getElementById('extract').disabled = true;
@@ -192,6 +195,32 @@
           finish(error.message || 'Could not create output. Refresh the review before continuing.');
         }).createOutputRoster(reviewSignature, document.getElementById('template').value.trim(),
           document.getElementById('folder').value.trim());
+      });
+
+      document.getElementById('createForms').addEventListener('click', async function () {
+        if (busy || !reviewApproved) return;
+        if (!window.confirm('Create and automatically publish student Form copies for the recorded output roster? Verify student access before distribution.')) return;
+        busy = true;
+        document.getElementById('createForms').disabled = true;
+        document.getElementById('createOutput').disabled = true;
+        try {
+          let result;
+          do {
+            result = await new Promise(function (resolve, reject) {
+              google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)
+                .createNextStudentForm(reviewSignature);
+            });
+            status.textContent = result.completed + ' / ' + result.total + ' Forms created.';
+          } while (!result.done);
+          const link = document.getElementById('outputLink'); link.href = result.url; link.hidden = false;
+          finish(result.completed + ' Forms recorded. New copies are published automatically; verify respondent access before distribution. Previously completed copies are unchanged.');
+        } catch (error) {
+          finish(error.message || 'Form creation stopped. Refresh the review before continuing.');
+        } finally {
+          reviewApproved = false;
+          document.getElementById('createForms').disabled = true;
+          document.getElementById('createOutput').disabled = true;
+        }
       });
 
       function inputError(template, folder, file) {

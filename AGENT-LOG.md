@@ -1,5 +1,121 @@
 # Agent Log
 
+## 2026-11-29: Student-Forms Integration Preparation (#14)
+
+- Owner requested commit and push after documentation/paper updates. Codex
+  synchronized root README, milestone status and paper design with implemented
+  generation; retained historical evidence and broader recovery limitations.
+- All eight mock suites rerun: 344 assertions passed in injected JavaScript.
+  Whitespace check passed. Native Node and PDF compilation were not run locally.
+- Focused live acceptance is owner-reported and complete. PR targets main because
+  remote milestone/m4 is absent. Hosted CI and merge remain integration gates;
+  M4 logs #27/#28 and presentation #36 remain open. Wiki unchanged in this commit.
+
+## 2026-11-29: Edge-Case Acceptance (#14)
+
+- Owner confirmed completion of both supplied procedures with graceful error
+  handling: equal-name students retained distinct Forms/links with no duplicates
+  on repeat; stale approval prevented Forms and left existing output unchanged.
+- Codex updated trial notes, README and paper to mark focused live acceptance
+  complete, without claiming broader account coverage or interrupted-run recovery.
+- Documentation-only follow-up: git diff --check passed; runtime tests and PDF
+  compilation not rerun. Implementation remains uncommitted; hosted CI, PR review
+  and integration are still required before GitHub issue closure.
+
+## 2026-11-29: Question and Submission Acceptance (#14)
+
+- Owner confirmed all four requested steps: question-level comparison (quiz
+  keys/points where applicable), opening automatically published roster links,
+  submitting to the second copy, and counts of 1/1 with intended answers only
+  and original template unchanged. Account types were not specified.
+- Updated trial notes, README and paper. Duplicate-name and stale-approval live
+  checks remain pending. This supersedes earlier pending second-submission notes.
+- Documentation-only: git diff --check passed; no runtime or PDF build rerun.
+
+## 2026-11-29: Readable Output Names (#14)
+
+- Owner confirmed automatic publication. Codex recorded that evidence without
+  inferring a new submission test.
+- Removed run IDs from newly created roster spreadsheet and Forms subfolder
+  names, using the template title instead. Internal tracking IDs remain intact;
+  existing files are not automatically renamed or moved.
+- Updated tests, README, trial notes and paper. All eight suites passed 344
+  assertions in injected JavaScript execution (43 output, 59 Form assertions);
+  git diff --check passed. Codex did not execute live Google tests or compile a PDF.
+- Owner subsequently confirmed the cleaner roster and folder naming conventions
+  in live use. Recorded acceptance in trial notes, README and paper; documentation
+  follow-up passed git diff --check, with no runtime tests rerun.
+- Separate runs may have identical display names; IDs keep them distinct.
+  Changes remain uncommitted; this confirms naming, not all remaining #14 checks.
+
+## 2026-11-29: Automatic Student-Form Publication (#14)
+
+- Owner confirmed student copies are in the subfolder as intended; recorded
+  this separately from the new automatic-publication behavior requested next.
+- Codex added publication and response-acceptance checks before success status,
+  updated sidebar confirmation/completion messages and retained responder permissions.
+  Persisted configured phase allows retry after publication without reconfiguration
+  or rejection of newly received responses. Completed older copies stay unchanged.
+- Updated README, trial checklist and paper. All eight mocked suites passed 342
+  assertions (59 Form checks) in injected JavaScript execution; git diff --check
+  passed. No native Node, live publication test or LaTeX build claimed.
+- Owner acceptance pending: new review/copies automatically published, responder
+  submission via roster links, original unchanged and repeat-run reuse.
+
+## 2026-11-29: Separate Student Forms Subfolder (#14)
+
+- Codex added a per-run Student Forms subfolder beneath the chosen destination.
+  Output spreadsheets remain in the parent. Saved folder IDs support reuse;
+  ambiguous folder creation blocks retries and trashed folders require restoration.
+- Existing copy runs retain their original destination without file moves.
+- Updated application README, trial instructions and paper. All eight mock suites
+  passed 342 assertions (59 Form checks) using injected JavaScript execution;
+  git diff --check passed. No native Node, live Google or PDF build claimed.
+- Owner acceptance pending: new review/output, copies inside one subfolder,
+  spreadsheet in parent, and no duplicate subfolder on repeat. Earlier acceptance
+  applies to the prior storage layout. Changes remain local and uncommitted.
+
+## 2026-11-29: Partial Student-Copy Acceptance (#14)
+
+- Owner confirmed live Form-copy creation from the output-roster workflow,
+  accurate Google Sheet status and unpublished copies.
+- Follow-up: owner confirmed matching template format, distinct Form IDs, and
+  no change to the original after publishing and submitting to one copy.
+  Recorded these results without inferring cross-copy response isolation or
+  a question/settings audit from matching format.
+- Subsequent owner check confirmed A=1 and B=0 after submitting only to A;
+  recorded this as response-isolation evidence for the tested pair. Submission
+  to B remains unreported.
+- Owner then confirmed completed-run reuse after refreshing the review: no
+  duplicates, existing response preserved, and published copy still published.
+  This does not establish interrupted-run recovery.
+- Owner confirmed the intended Form-title convention and trailing - IP removal.
+  Recorded title acceptance separately from the later Drive-filename check.
+- Owner subsequently confirmed that the output-sheet link corresponds to the
+  Form created in Drive. Recorded this as live link-mapping evidence.
+- Owner also confirmed matching filenames in the Drive folder with trailing
+  - IP omitted. Naming and link-mapping checks are confirmed for the tested copies.
+- Codex recorded this evidence in trial notes, application README and paper,
+  separating it from remaining question-level comparison,
+  second-copy submission and student-access checks. Issue #14 remains open.
+- Documentation-only follow-up: git diff --check passed. Runtime tests and
+  LaTeX compilation were not rerun; no additional live checks are implied.
+
+## 2026-11-29: Main-Application Student Forms (#14)
+
+- Codex added Forms.gs, sequential sidebar creation, stable-ID link mapping,
+  title normalization, persisted copy IDs and conservative retry guards on
+  task/14-student-forms, based on main after merged PR #52.
+- Copies start unpublished/closed with inherited response destinations removed.
+  Source settings are not modified. Completed copies are not reconfigured.
+- Added deployment/acceptance checklist and updated application README and paper.
+- Checks: all eight mock suites passed 329 assertions, including 46 new copy
+  checks, using injected JavaScript execution. Native Node unavailable. No live
+  Google, browser-rendering or LaTeX compilation result claimed.
+- Human acceptance pending: two distinct copies, names/questions/source intact,
+  organization-approved publication/access, independent responses and retry reuse.
+- Issue #14 remains open; broader recovery and quota-scale testing are deferred.
+
 ## 2026-11-29: Output Roster Final Acceptance (#13)
 
 - Owner confirmed final review and merged PR #49. Verified integration into main
