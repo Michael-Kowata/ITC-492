@@ -25,6 +25,10 @@ created in Drive.
 The owner completed the [focused acceptance checks](../docs/student-forms-trial.md),
 including distinct copies for equal names and graceful stale-approval rejection.
 PR #53 merged as 29ed977 with passing hosted CI; #14 is closed.
+For M5/#15, the owner confirmed a student-representative account could open a
+roster link and submit the Form, then confirmed every link in the small test
+roster opened and matched its generated Form. Focused live acceptance is complete;
+commit/PR integration remains. This is not an all-account access guarantee.
 New runs place Form copies in a `Student Forms - <template title>` subfolder while the
 output spreadsheet stays in the selected destination. Existing runs keep their
 original location. The owner confirmed copies are located in the subfolder.

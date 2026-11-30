@@ -1,5 +1,17 @@
 # Agent Log
 
+## 2026-11-29: M5 Respondent Access (#15)
+
+- Owner confirmed a student-representative account opened the roster link and
+  submitted the Form, then confirmed every link in the small test roster opened
+  and matched its generated Form. Account category was not specified.
+- Codex created task/15-link-acceptance from main after merged PR #54 and updated
+  trial notes, application README and paper. No runtime implementation changed.
+- Checks: git diff --check passed; runtime tests and PDF compilation not rerun.
+  Focused live acceptance complete. Owner requested push and #15 closure; publish
+  this finishing record with Fixes #15 and link the commit/PR in issue tracking.
+  Documentation PR integration remains separate from acceptance; no runtime changes.
+
 ## 2026-11-29: M4 Closeout
 
 - Owner requested M4 closure and clarified two presentations, proposal and final.
