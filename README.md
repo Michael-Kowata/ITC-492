@@ -6,8 +6,11 @@ create a Google Sheet, and copy a template Google Form separately for each
 student. Each roster row will contain the student's name and their own form's
 responder link. Sidebar upload and Cloud Vision OCR are implemented and
 owner-tested. Editable review, approval, compact sidebar, and three-image batches
-are owner-tested. Latest overlap skipping awaits confirmation; output generation
-remains unimplemented.
+are owner-tested. Output-roster and individual Form generation now have owner-reported
+acceptance, including naming, links, independent responses, automatic publication,
+subfolders and duplicate/stale-approval checks. See the
+[student-copy acceptance record](docs/student-forms-trial.md). Broader recovery
+and scale evaluation remain follow-up work.
 
 ## Focused Scope
 
@@ -19,8 +22,8 @@ remains unimplemented.
 5. Write the matching responder link beside each name.
 
 The initial version targets one roster layout and one template per run. Multiple
-instructors use independent control-spreadsheet copies and their own Google
-accounts. A guided sidebar supports non-technical users without source edits.
+student IT staff use one canonical control spreadsheet, one operator at a time.
+A guided sidebar supports non-technical users without source edits.
 A shared form with prefilled links does not meet the requirement.
 Duplicate names remain separate roster entries. Interrupted runs must resume
 without creating duplicate forms. Public roster sharing, email delivery, a standalone web

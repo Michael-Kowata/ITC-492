@@ -10,7 +10,33 @@ One owner-supplied sample matches 18/19 reference display rows exactly; timing
 and broader evaluation remain pending. Approved-roster output creation is now
 implemented for #13. The owner confirmed two-student creation, intended folder,
 repeat-call reuse, stale-approval rejection and unchanged prior output. Production
-Form copying remains unimplemented.
+Student Form copying is implemented for #14. The owner confirmed live copy
+creation, accurate output-sheet status and unpublished copies on November 29;
+subsequent checks confirmed matching template format, distinct Form IDs and an
+unchanged template after publication and submission to one copy.
+Response counts of 1 in the submitted copy and 0 in the other were also confirmed.
+Repeating creation after refreshing the review created no duplicates, retained
+the existing response and left the published copy published.
+Form titles follow the intended naming convention and omit trailing `- IP`,
+as confirmed by the owner. Drive filenames were also confirmed to match the
+intended names and omit trailing `- IP`.
+The owner also confirmed that the output-sheet link corresponds to the Form
+created in Drive.
+The owner completed the [focused acceptance checks](../docs/student-forms-trial.md),
+including distinct copies for equal names and graceful stale-approval rejection.
+Commit, hosted CI and PR integration remain pending for #14.
+New runs place Form copies in a `Student Forms - <template title>` subfolder while the
+output spreadsheet stays in the selected destination. Existing runs keep their
+original location. The owner confirmed copies are located in the subfolder.
+New copies now publish automatically and accept responses after configuration;
+verify student access before distributing links. Previously completed copies
+remain unchanged. The owner confirmed automatic publication.
+The owner also verified question preservation and submissions through both
+automatically published roster links: one intended response per copy, source unchanged.
+New output spreadsheets are named `Student roster - <template title>`; run IDs
+remain internal. Existing files are not renamed. Separate runs can share display
+names without sharing files, since tracking uses IDs. The owner confirmed the
+cleaner roster and folder names in live use.
 Editable staging-sheet review and approval were owner-tested successfully.
 The owner also confirmed compact review and three-image batches work. Only the
 latest exact-overlap skipping change awaits live confirmation; broader failure
@@ -33,6 +59,7 @@ operation. See [review evidence and limitations](../docs/roster-review-acceptanc
    Add a script file named `Review` containing `src/Review.gs`.
    Add a script file named `Batch` containing `src/Batch.gs`.
    Add a script file named `Output` containing `src/Output.gs`.
+   Add a script file named `Forms` containing `src/Forms.gs`.
 3. In project settings, enable showing `appsscript.json`; replace its contents
    with `src/appsscript.json`. Save the project and reload the spreadsheet.
 4. Select Roster Forms > Open setup and authorize if prompted.
@@ -40,8 +67,9 @@ operation. See [review evidence and limitations](../docs/roster-review-acceptanc
    Select Extract and add screenshots. Images are processed sequentially and
    a draft is created or extended automatically. Template/folder permissions
    are not checked during OCR. After correcting and approving the review, use
-   Create output roster for the separate spreadsheet; no student Forms are created.
-   Follow the [two-student output test](../docs/output-roster-trial.md).
+   Create output roster for the separate spreadsheet, then Create student Forms.
+   Follow the [two-student output test](../docs/output-roster-trial.md) and
+   [student Form acceptance test](../docs/student-forms-trial.md).
 
 For a standard linked Cloud project, enable **Google Drive API** in Cloud Console
 before output creation. The owner resolved an API-enablement permission error
@@ -53,7 +81,7 @@ Forms services; OCR uses the
 executing user's OAuth token, not an API key. Link the script to your configured
 standard Cloud project with billing and Vision API enabled. The manifest now
 requests `cloud-platform`, `script.external_request`, full `spreadsheets`, `drive`, and `forms`
-in addition to sidebar access. Save all five source files, run `showSidebar` in the editor to authorize
+in addition to sidebar access. Save all six source files, run `showSidebar` in the editor to authorize
 the new scopes, then reopen the sidebar in Sheets. If your OAuth consent setup
 is in testing, ensure your account is an allowed test user.
 
@@ -74,6 +102,7 @@ they do not validate permissions or browser rendering.
 Run `node roster-form-automation/tests/ocr.mjs` for mocked OCR request/error checks.
 Run `node roster-form-automation/tests/review.mjs` for review/approval checks.
 Run `node roster-form-automation/tests/batch.mjs` for batch and failed-image retry checks.
+Run `node roster-form-automation/tests/forms.mjs` for student-copy and retry checks.
 
 ## Editable Review
 
@@ -192,5 +221,6 @@ This section describes the original planned flow, not completed production
 generation. The implemented Cloud Vision path sends image content inline and
 does not save screenshot files to Drive. OCR and editable review now have
 owner-reported evidence, including the November 25 input checks above.
-Production output generation and recovery remain later work; the separate
-two-student sandbox is feasibility evidence, not the production workflow.
+Output spreadsheet creation is accepted; main-app Form copying has partial live
+acceptance. Broader recovery remains later work. The separate two-student sandbox
+is feasibility evidence, not acceptance of the main-app workflow.

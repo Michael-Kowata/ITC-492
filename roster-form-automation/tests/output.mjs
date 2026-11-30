@@ -5,7 +5,7 @@ function check(ok, label) { if (!ok) throw new Error(label); checks++; }
 function rejects(fn, pattern) { let message = ''; try { fn(); } catch (e) { message = e.message; } check(pattern.test(message), message || 'Expected rejection'); }
 function harness(options = {}) {
   const props = {}, rows = [], files = {};
-  let creates = 0, reads = 0, hidden = false;
+  let creates = 0, reads = 0, hidden = false, createdName;
   let review = { approved: true, signature: 'approved', sheetId: 12,
     entries: [{ id: 'a', name: 'Riley Carter - IP', attendance: 'In-person' },
       { id: 'b', name: 'Taylor Brooks', attendance: 'Online' }] };
@@ -19,17 +19,19 @@ function harness(options = {}) {
     { getFileById(id) { if (!files[id]) throw new Error('Missing file'); return files[id]; },
       getFolderById() { if (options.denied) throw new Error('Access denied'); return folder; } },
     { openById: () => ({ getTitle: () => 'OSHA Final Exam' }) }, { getUuid: () => 'run-0001' },
-    { create() { creates++; if (options.ambiguous) throw new Error('Timeout');
+    { create(name) { createdName = name; creates++; if (options.ambiguous) throw new Error('Timeout');
       files.output = { isTrashed: () => Boolean(options.trashedOutput), moveTo(target) {
         if (options.moveFailure) throw new Error('Cannot move'); check(target === folder, 'intended folder');
       } }; return { getId: () => 'output', getSheets: () => [sheet] }; }, flush() {} },
     value => typeof value === 'string' && /^[=+@-]/.test(value) ? "'" + value : value
   );
   return { create: (signature = 'approved', template = 'https://docs.google.com/forms/d/template/edit', folderUrl = 'https://drive.google.com/drive/folders/folder') => create(signature, template, folderUrl),
-    props, rows, review, counts: () => creates, hidden: () => hidden };
+    props, rows, review, counts: () => creates, hidden: () => hidden, name: () => createdName };
 }
 const h = harness();
 const first = h.create();
+check(h.name() === 'Student roster - OSHA Final Exam', 'readable roster name without run ID');
+check(JSON.parse(h.props.outputRoster_12).runId === 'run-0001', 'internal run ID retained');
 check(first.count === 2 && first.status === 'ready', 'two approved students');
 check(h.rows.length === 3 && h.rows[1][1] === 'Riley Carter - IP', 'header and names retained');
 check(h.rows[1][2] === 'In-person' && h.rows[2][2] === 'Online', 'approved order retained');

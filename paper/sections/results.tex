@@ -133,6 +133,64 @@ do not exercise live Google services or establish browser usability; those are
 separate from owner-reported trials. M2 acceptance does not imply completion
 of production generation or recovery.
 
+\subsection{Main-Application Student Copies}
+On November 29, a student-copy prototype was added to the approved output-roster
+workflow for issue \#14. It processes one student per request, records copy IDs
+for retries, and maps responder links using stable entry IDs rather than names.
+Copied titles omit the trailing attendance suffix while the roster retains it.
+Initially, copies remained unpublished or closed pending manual publication and access checks;
+inherited response destinations are detached from copies without changing the
+source. Completed copies are not reconfigured by repeated creation requests.
+All eight mock suites passed 329 assertions in an injected JavaScript runtime,
+including 46 new copy-workflow checks. These are not live Google results.
+Separately, the owner reported successful main-application copy creation from
+the output-roster workflow, accurate spreadsheet status updates, and unpublished
+copies. The owner subsequently confirmed matching template format, distinct Form
+IDs, and an unchanged original template after publishing and submitting a response
+to one copy. The owner then confirmed response counts of one in the submitted
+copy and zero in the other, demonstrating response isolation for the tested pair
+in that direction. The owner subsequently confirmed one response in each copy,
+each containing only its intended submission, with the source unchanged, using
+the automatically published version. Both roster links worked without manual
+publication. The requested question-level comparison was also confirmed, including
+quiz answer keys and point values where applicable; account types were not specified.
+After refreshing the review and repeating creation, the owner confirmed no
+duplicate copies, retention of the existing response, and preservation of the
+published copy's publication state. This verifies completed-run reuse for the
+tested roster, not recovery from an interrupted attempt.
+The owner also confirmed the intended Form-title convention and omission of the
+trailing \texttt{- IP} suffix. A subsequent owner check confirmed that the Drive
+filenames also match the intended names and omit that suffix.
+The owner further confirmed that the link written to the output spreadsheet
+corresponds to the Form created in Drive, providing live link-mapping evidence.
+The owner subsequently completed the duplicate-name and stale-approval procedures:
+equal names received distinct Forms and links without additional copies on repeat,
+and editing an approved review prevented creation while preserving the existing
+output. Graceful error handling was reported. These results complete the focused
+live acceptance checks for issue \#14; commit, hosted CI and PR integration remain
+pending. Account-type coverage and broader recovery remain limitations, and
+earlier sandbox evidence is separate from these main-application results.
+
+\subsection{Output Organization Follow-Up}
+Following owner feedback, new runs now place student copies in a dedicated
+subfolder while retaining the output spreadsheet in the selected parent folder.
+The saved subfolder ID is reused on subsequent requests; existing runs retain
+their earlier location without automatic file moves. All eight mock suites
+passed 342 assertions after this change, including 59 Form-workflow assertions.
+The owner subsequently confirmed that copies are located in the subfolder as
+intended. The preceding owner results describe the earlier storage layout.
+At the owner's request, new copies now publish automatically after configuration
+and approval checks, without broadening responder permissions. Publication and
+response acceptance are checked before writing success status; configured-copy
+retries preserve responses rather than reconfiguring a live copy. All eight
+mock suites passed 342 assertions after updating publication tests. The owner
+subsequently confirmed automatic publication; completed older copies are not migrated.
+For clearer presentation, new output spreadsheet and subfolder names now use the
+template title without a visible run ID. Internal IDs remain the tracking keys;
+separate runs may share display names. Existing files are not automatically renamed.
+All eight mock suites passed 344 assertions after this naming change. The owner
+subsequently confirmed the cleaner roster and folder names in live use.
+
 \subsection{Presentation Feedback}
 The proposal presentation was scheduled for September 28, 2026. On October 28,
 the project owner reported that it went successfully. The reported feedback was
