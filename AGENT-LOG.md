@@ -1,5 +1,15 @@
 # Agent Log
 
+## 2026-11-30: M5 Closeout
+
+- Verified #15/#16 closed and PR #56 merged as 815655b. Reviewed October 19-
+  November 1 history: week 9 has no work logged; week 10 has paper, OCR research,
+  timeline and workflow/interface documentation. No implementation backdated.
+- Updated Wiki Log/Home/Results/Timeline, repository status and paper. Historical
+  dates retained; M5 actual completion November 30, final target December 7.
+- Documentation-only checks: whitespace passed; no runtime tests/PDF build rerun.
+  Recovery limitations remain explicit. M6 evaluation/documentation is next.
+
 ## 2026-11-30: Recovery Verification and Push (#16)
 
 - Owner confirmed the test helper was removed from Apps Script and requested
