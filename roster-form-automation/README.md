@@ -110,6 +110,13 @@ Run `node roster-form-automation/tests/forms.mjs` for student-copy and retry che
 
 ## Editable Review
 
+Interrupted Form generation: refresh the approved review and select Check Form
+progress. Retry unfinished Forms reuses saved copies; unknown creation outcomes
+require maintainer inspection. See the [recovery trial](../docs/recovery-trial.md)
+for behavior and limitations. On November 30, the owner confirmed retry completed
+a three-student run from one recorded copy, preserving its ID and response with
+no extra subfolder. Remaining recovery acceptance checks are in the trial notes.
+
 Approval controls and counts appear above collapsible warnings and roster preview.
 The preview starts collapsed and scrolls within a bounded area when expanded.
 Blocking errors open their section automatically; validation still prevents

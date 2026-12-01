@@ -1,5 +1,53 @@
 # Agent Log
 
+## 2026-11-30: Recovery Verification and Push (#16)
+
+- Owner confirmed the test helper was removed from Apps Script and requested
+  automated checks, commit and push. Live partial-run retry and approval guard
+  evidence are recorded in docs/recovery-trial.md, with observed UI limitations.
+- Reran all eight mock suites in injected JavaScript: 399 assertions passed
+  (16 scaffold, 72 OCR, 49 review, 16 batch, 23 sidebar, 43 output, 108 Forms,
+  72 sandbox). git diff --check passed. No native local Node or PDF build claimed.
+- Recovery remains conservative for unknown creation outcomes: maintainer
+  inspection required, no automatic adoption or blind reset. Hosted CI and PR
+  integration are the remaining gates; #16 is not closed by this local record.
+
+## 2026-11-30: Changed-Review Guard Evidence (#16)
+
+- Owner reported disabled generation/progress controls after editing a name and
+  refreshing a three-student review with one generated Form; only one Form remained.
+  Trial size corrected from two to three following the owner's clarification.
+  Literal Not approved summary was not observed. Output values were not explicitly
+  reconfirmed. Earlier reapproval/output attempt rejected changed entries.
+- Updated trial notes and paper with these precise observations. Source contains
+  the Not approved summary text, but deployed rendering was not independently checked.
+- Documentation-only: git diff --check passed; no runtime or PDF build rerun.
+  Changes remain local and uncommitted; #16 remains open for closeout.
+
+## 2026-11-30: Partial-Run Retry Accepted (#16)
+
+- Owner confirmed Retry unfinished Forms completed a three-student run after
+  progress showed 1 recorded and 2 not started. Three copies total, first copy ID
+  and submitted response preserved, no extra subfolder.
+- Codex recorded this in trial notes, README and paper. This is between-request
+  resumption evidence, not live service-failure injection. Final progress recheck
+  for this retry and changed-review recovery remain separately unreported.
+- Documentation-only: git diff --check passed; runtime tests and PDF compilation
+  not rerun. Changes remain local and uncommitted; #16 is still open.
+
+## 2026-11-29: Recovery Progress and Retry (#16)
+
+- Created task/16-recovery from main after merged #55. Added read-only saved-run
+  progress and an explicit retry action, preserving existing server-side guards.
+  Unknown creation outcomes block retry and direct the operator to maintainer
+  inspection; no blind reset or filename-based adoption is implemented.
+- Added state-save failures before/after persistence, copy/write failure recovery
+  and sidebar control checks. Corrected a missing function-closing brace detected
+  on the first test run; all eight suites then passed 399 assertions in injected
+  JavaScript execution (108 Form, 23 sidebar). No native local Node or PDF build.
+- Added recovery trial guide and paper/README updates. Owner acceptance pending
+  for partial-run progress, retry reuse and stale-review behavior. #16 remains open.
+
 ## 2026-11-29: M5 Respondent Access (#15)
 
 - Owner confirmed a student-representative account opened the roster link and

@@ -63,6 +63,9 @@
     <button id="approveReview" type="button" disabled>Approve roster</button>
     <button id="createOutput" type="button" disabled>Create output roster</button>
     <button id="createForms" type="button" disabled>Create student Forms</button>
+    <button id="checkForms" type="button" disabled>Check Form progress</button>
+    <p id="formProgress" role="status" aria-live="polite"></p>
+    <button id="retryForms" type="button" hidden disabled>Retry unfinished Forms</button>
     <p><a id="outputLink" target="_blank" rel="noopener" hidden>Open output roster</a></p>
     <details id="reviewIssuesPanel">
       <summary id="reviewIssuesLabel">Errors and overlap warnings (0)</summary>
@@ -105,6 +108,10 @@
         reviewApproved = result.approved && !result.errors.length;
         document.getElementById('createOutput').disabled = !reviewApproved;
         document.getElementById('createForms').disabled = !reviewApproved;
+        document.getElementById('checkForms').disabled = !reviewApproved;
+        document.getElementById('retryForms').hidden = true;
+        document.getElementById('retryForms').disabled = true;
+        document.getElementById('formProgress').textContent = '';
         document.getElementById('outputLink').hidden = true;
         document.getElementById('confirmApproval').checked = false;
         document.getElementById('approveReview').disabled = true;
@@ -138,6 +145,9 @@
         reviewApproved = false;
         document.getElementById('createOutput').disabled = true;
         document.getElementById('createForms').disabled = true;
+        document.getElementById('checkForms').disabled = true;
+        document.getElementById('retryForms').hidden = true;
+        document.getElementById('retryForms').disabled = true;
         document.getElementById('outputLink').hidden = true;
         document.getElementById('approveReview').disabled = true;
         document.getElementById('extract').disabled = true;
@@ -197,11 +207,29 @@
           document.getElementById('folder').value.trim());
       });
 
-      document.getElementById('createForms').addEventListener('click', async function () {
+      function showFormProgress(result) {
+        document.getElementById('formProgress').textContent = result.message;
+        document.getElementById('retryForms').hidden = !result.retry;
+        document.getElementById('retryForms').disabled = !result.retry;
+        const link = document.getElementById('outputLink'); link.href = result.url; link.hidden = false;
+      }
+      document.getElementById('checkForms').addEventListener('click', function () {
+        if (busy || !reviewApproved) return;
+        busy = true;
+        document.getElementById('retryForms').hidden = true;
+        google.script.run.withSuccessHandler(function (result) {
+          showFormProgress(result); finish('Form progress checked.');
+        }).withFailureHandler(function (error) {
+          finish(error.message || 'Could not check progress. Refresh the review and try again.');
+        }).getStudentFormProgress(reviewSignature);
+      });
+      async function createStudentForms() {
         if (busy || !reviewApproved) return;
         if (!window.confirm('Create and automatically publish student Form copies for the recorded output roster? Verify student access before distribution.')) return;
         busy = true;
         document.getElementById('createForms').disabled = true;
+        document.getElementById('retryForms').hidden = true;
+        document.getElementById('retryForms').disabled = true;
         document.getElementById('createOutput').disabled = true;
         try {
           let result;
@@ -215,13 +243,16 @@
           const link = document.getElementById('outputLink'); link.href = result.url; link.hidden = false;
           finish(result.completed + ' Forms recorded. New copies are published automatically; verify respondent access before distribution. Previously completed copies are unchanged.');
         } catch (error) {
-          finish(error.message || 'Form creation stopped. Refresh the review before continuing.');
+          finish((error.message || 'Form creation stopped.') + ' Refresh review, then Check Form progress to inspect saved work and retry.');
         } finally {
           reviewApproved = false;
           document.getElementById('createForms').disabled = true;
+          document.getElementById('checkForms').disabled = true;
           document.getElementById('createOutput').disabled = true;
         }
-      });
+      }
+      document.getElementById('createForms').addEventListener('click', createStudentForms);
+      document.getElementById('retryForms').addEventListener('click', createStudentForms);
 
       function inputError(template, folder, file) {
         if (!/^https:\/\/docs\.google\.com\/forms\/d\/(?!e\/)[\w-]+\/edit(?:[?#].*)?$/.test(template)) {

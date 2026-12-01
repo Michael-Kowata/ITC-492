@@ -13,9 +13,10 @@ const document = {
   },
   createElement() { return {}; }
 };
-const showReview = new Function('document', 'window', html.match(/<script>([\s\S]*?)<\/script>/)[1] + '\nreturn showReview;')(
+const api = new Function('document', 'window', html.match(/<script>([\s\S]*?)<\/script>/)[1] + '\nreturn {showReview,showFormProgress};')(
   document, { addEventListener() {} }
 );
+const showReview = api.showReview;
 const review = { signature: 'test', sheetId: 1, sheetName: 'Review', errors: [], warnings: [],
   excluded: 0, inPerson: 0, approved: false,
   entries: Array.from({ length: 300 }, (_, i) => ({ name: 'Student ' + i, attendance: 'Online', source: 'sample.png' })) };
@@ -43,4 +44,13 @@ check(elements.createOutput.disabled === false, 'approved roster can request out
 check(elements.outputLink.hidden === true, 'refresh does not retain stale output link');
 check(elements.confirmApproval.checked === false, 'refresh resets confirmation');
 check(elements.approveReview.disabled === true, 'approved roster not reapproved');
+check(elements.checkForms.disabled === false, 'approved review permits progress check');
+api.showFormProgress({ message: '1 saved copy unfinished', retry: true, url: 'https://docs.google.com/spreadsheets/d/out/edit' });
+check(!elements.retryForms.hidden && !elements.retryForms.disabled, 'retry exposed for recoverable progress');
+check(elements.formProgress.textContent === '1 saved copy unfinished', 'progress message visible');
+api.showFormProgress({ message: 'Inspect unknown outcome', retry: false, url: 'https://docs.google.com/spreadsheets/d/out/edit' });
+check(elements.retryForms.hidden && elements.retryForms.disabled, 'unknown outcome hides retry');
+showReview({ ...review, approved: false });
+check(elements.checkForms.disabled && elements.retryForms.hidden, 'stale approval clears recovery controls');
+check(elements.retryForms.handlers.click === elements.createForms.handlers.click, 'retry uses same server-validated creation path');
 console.log(checks + ' compact sidebar assertions passed (mock DOM; not visual verification).');
