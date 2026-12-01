@@ -54,6 +54,35 @@ function formOutputRows_(state, entries) {
   return { sheet: sheet, rows: byId };
 }
 
+function getStudentFormProgress(signature) {
+  return reviewLock_(function () {
+    var review = reviewPreview_();
+    if (!review.approved || review.signature !== signature) throw new Error('Refresh and approve the unchanged review before checking Form progress.');
+    var raw = reviewProperties_().getProperty('outputRoster_' + review.sheetId);
+    var state = raw && JSON.parse(raw);
+    if (!state || state.status !== 'ready' || state.signature !== signature) throw new Error('No ready output roster matches this approval. Inspect any earlier output attempt before continuing.');
+    formOutputRows_(state, review.entries);
+    var completed = 0, retained = 0, pending = 0, blocked = false;
+    review.entries.forEach(function (entry) {
+      var value = reviewProperties_().getProperty('studentForm_' + state.runId + '_' + entry.id);
+      var record = value && JSON.parse(value);
+      if (!record) pending++;
+      else if (record.phase === 'ready') completed++;
+      else if (record.id && (record.phase === 'copied' || record.phase === 'configured')) retained++;
+      else blocked = true;
+    });
+    if (state.formsFolderStatus === 'creating' && !state.formsFolderId) blocked = true;
+    var message = completed + ' / ' + review.entries.length + ' recorded; ' + retained +
+      ' saved copies unfinished; ' + pending + ' not started. ';
+    message += blocked ? 'Creation outcome unknown. Ask the maintainer to inspect the destination and saved run records. Do not delete state or start a replacement run.' :
+      completed === review.entries.length ? 'Run complete. Existing copies are unchanged.' :
+      'Resolve the reported error, then retry. Saved copies will be reused.';
+    return { completed: completed, total: review.entries.length, retained: retained, pending: pending,
+      blocked: blocked, retry: !blocked && completed < review.entries.length, message: message,
+      url: outputResult_(state).url };
+  });
+}
+
 // One copy per request bounds execution time. An unknown creation outcome blocks retries.
 function createNextStudentForm(signature) {
   return reviewLock_(function () {

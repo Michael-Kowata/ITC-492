@@ -201,6 +201,24 @@ account. This completes the focused live acceptance check for issue \#15;
 commit and PR integration remain pending. The account category was not specified,
 and general access across account policies is not inferred.
 
+\subsection{M5 Recovery Prototype}
+A progress inspection and retry interface was added for interrupted generation.
+Saved state distinguishes completed copies, known unfinished copies and unstarted
+entries. Unknown creation outcomes remain blocked rather than risk duplicate
+copies. Eight mock suites passed 399 assertions, including failures before and
+after state persistence and Sheet-write failures. These are injected-runtime
+tests, not live Google fault tests. On November 30, the owner confirmed retry from
+one recorded copy and two unstarted entries produced three copies total, preserved
+the first copy's ID and response, and created no extra subfolder. This establishes
+live resumption between requests, not recovery from every service failure.
+In a separate three-student partial run, the owner reported that editing a name
+and refreshing disabled generation/progress controls pending approval, with only
+the original copy present. The literal unapproved summary was not observed and
+output-roster values were not separately reconfirmed. This supports the approval
+guard, not a complete visual audit. In an earlier reapproval attempt, changed
+entries were rejected when requesting output creation. Also,
+automatic reconciliation of unidentified copies remains a limitation.
+
 \subsection{Presentation Feedback}
 The proposal presentation was scheduled for September 28, 2026. On October 28,
 the project owner reported that it went successfully. The reported feedback was

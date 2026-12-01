@@ -40,8 +40,15 @@ function harness(options = {}) {
       if (options.reviewEdit) review.approved = false;
       return copies[id];
     } };
-  const api = new Function('reviewLock_', 'reviewPreview_', 'reviewProperties_', 'DriveApp', 'SpreadsheetApp', 'FormApp', 'outputResult_', source + '\nreturn {createNextStudentForm,studentFormTitle_};')(
-    fn => fn(), () => review, () => ({ getProperty: key => props[key] || null, setProperty(key, value) { props[key] = value; } }),
+  const api = new Function('reviewLock_', 'reviewPreview_', 'reviewProperties_', 'DriveApp', 'SpreadsheetApp', 'FormApp', 'outputResult_', source + '\nreturn {createNextStudentForm,studentFormTitle_,getStudentFormProgress};')(
+    fn => fn(), () => review, () => ({ getProperty: key => props[key] || null, setProperty(key, value) {
+      const record = JSON.parse(value);
+      if (key.startsWith('studentForm_') && options.failPhase === record.phase) {
+        if (options.saveBeforeFailure) props[key] = value;
+        throw new Error('State save failed');
+      }
+      props[key] = value;
+    } }),
     { getFileById(id) { return id === 'template' ? template : id === 'out' ? { isTrashed: () => false } : copies[id]; }, getFolderById: id => id === 'child' ? child : folder },
     { openById: () => ({ getSheetByName: () => sheet }), flush() {} }, { openById: id => copies[id] }, () => ({ url: 'https://docs.google.com/spreadsheets/d/out/edit' })
   );
@@ -100,4 +107,33 @@ const oldRun = harness({ oldRun: true });
 oldRun.props.studentForm_run_a = JSON.stringify({ entryId: 'a', phase: 'ready', id: 'existing' });
 oldRun.api.createNextStudentForm('sig');
 check(oldRun.folderCalls.length === 0, 'older partial run stays in parent');
+check(h.api.getStudentFormProgress('sig').retry === false, 'completed progress disables retry');
+check(unknown.api.getStudentFormProgress('sig').blocked, 'unknown copy blocks retry');
+check(failedFolder.api.getStudentFormProgress('sig').blocked, 'unknown folder blocks retry');
+const fresh = harness();
+check(fresh.api.getStudentFormProgress('sig').pending === 2 && fresh.calls.length === 0, 'progress is read-only');
+rejects(() => fresh.api.getStudentFormProgress('stale'), /approve/);
+for (const phase of ['creating', 'copied', 'configured', 'ready']) {
+  for (const saved of [false, true]) {
+    const failed = harness({ failPhase: phase, saveBeforeFailure: saved });
+    rejects(() => failed.api.createNextStudentForm('sig'), /State save failed/);
+    failed.options.failPhase = null;
+    const progress = failed.api.getStudentFormProgress('sig');
+    const mustBlock = (phase === 'creating' && saved) || (phase === 'copied' && !saved);
+    check(progress.blocked === mustBlock, 'state-save outcome classified: ' + phase + '/' + saved);
+    if (mustBlock) {
+      const before = failed.calls.length;
+      rejects(() => failed.api.createNextStudentForm('sig'), /inspection/);
+      check(failed.calls.length === before, 'unknown state never recopied');
+    } else {
+      if (phase === 'ready') failed.copies.copy1.responses.push('existing answer');
+      while (!failed.api.createNextStudentForm('sig').done) {}
+      check(failed.calls.length === 2, 'state failure resumed without duplicates');
+      if (phase === 'ready') check(failed.copies.copy1.responses.length === 1, 'response survives final state failure');
+    }
+  }
+}
+const writeRetry = harness({ writeFailure: true });
+rejects(() => writeRetry.api.createNextStudentForm('sig'), /Write failed/);
+check(writeRetry.api.getStudentFormProgress('sig').retained === 1 && writeRetry.api.getStudentFormProgress('sig').retry, 'write failure exposes retained copy retry');
 console.log(checks + ' student Form assertions passed with mocked services.');
