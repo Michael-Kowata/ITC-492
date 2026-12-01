@@ -80,7 +80,8 @@ service failure or execution-timeout scenario.
 
 November 30 closeout: the owner confirmed removal of the temporary Apps Script
 test helper. All eight suites were rerun with the same 399 passing assertions;
-whitespace validation passed. Hosted CI and PR integration remain pending.
+whitespace validation passed. Hosted push/PR CI passed and PR #56 merged as
+815655b; #16 is closed. M5 closeout reviewed November 30.
 
 All eight suites passed 399 assertions in injected JavaScript execution, including
 108 Form and 23 sidebar assertions. Failure tests cover reservation, copy-ID,

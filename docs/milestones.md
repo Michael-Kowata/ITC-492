@@ -25,7 +25,7 @@ attention; any scope or date changes must be recorded explicitly.
 | M2 | Design and technology trials | 2026-10-29 | 2026-11-04 | Closed November 15; hosted CI verified November 20 |
 | M3 | Screenshot extraction and review | 2026-11-05 | 2026-11-11 | Closed on GitHub |
 | M4 | Sheet and individual form creation | 2026-11-12 | 2026-11-18 | Completed November 29; historical target retained |
-| M5 | Link matching and recovery | 2026-11-19 | 2026-11-25 | Planned |
+| M5 | Link matching and recovery | 2026-11-19 | 2026-11-25 | Completed November 30; historical target retained |
 | M6 | Evaluation and documentation | 2026-11-26 | 2026-12-02 | Planned |
 | M7 | Final delivery | 2026-12-03 | 2026-12-07 | Planned |
 
@@ -36,6 +36,12 @@ upload and staging-tab approval. M4-M5 create output forms and correct links
 with recovery. M6 evaluates behavior, and M7 completes the paper and release.
 
 ## Change History
+
+November 30 closeout: #15/#16 closed and PR #56 merged as 815655b with passing
+hosted checks. Week 9 records no work logged; week 10 records evidenced paper,
+research and workflow planning from October 28-30. No later implementation
+backdated. Unknown creation outcomes require inspection. M6 evaluation is next;
+December 7 final delivery and historical milestone targets remain unchanged.
 
 November 29 closeout: #13/#14 closed; PR #53 merged as 29ed977 with passing
 push/PR CI. Wiki weeks 7/8 record no work logged after historical review. Owner
@@ -111,4 +117,4 @@ presentation date independently of development targets.
 [GitHub Milestones](https://github.com/Michael-Kowata/ITC-492/milestones) hold
 current dates and issue status. Milestone branches are created or updated from
 main before work begins and deleted after completion. M1 is closed and its
-branch has been removed. M2-M4 are complete; M5 link matching and recovery are next.
+branch has been removed. M2-M5 are complete; M6 evaluation and documentation are next.
