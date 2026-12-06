@@ -1,5 +1,27 @@
 # Agent Log
 
+## 2026-12-06: M6 Closeout with Explicit Usability Limitation
+
+- Owner approved publishing cleanup acceptance, deferring the unavailable
+  independent-operator study and reviewing weeks 11/12 before M6 closure.
+- Updated evaluation/guide, milestone status and paper; preserved unperformed
+  usability criterion as not conducted, not a pass or instructor-approved waiver.
+- Reviewed November 2-15 repository evidence and Wiki checkpoints. Historical
+  CI billing exception remains historical; later passing CI is separate evidence.
+- Documentation-only: whitespace checked; no runtime tests/PDF compilation rerun.
+  Source changes published via a closeout PR; no claim of PR merge before review.
+
+## 2026-12-06: Disposable Cleanup Acceptance (#18)
+
+- Owner confirmed all supplied cleanup steps completed: disposable output Sheet
+  and Forms subfolder moved to Trash, Trash not emptied, review canceled and its
+  retained test tab manually deleted. Template/questions, control Sheet, parent
+  folder and unrelated files preserved; no property reset or deleted-run retry.
+- Recorded owner evidence in operator guide and paper. Does not imply secure
+  erasure, all troubleshooting scenarios or independent usability acceptance.
+- Documentation-only: git diff --check passed; no runtime tests/PDF build rerun.
+  Local changes uncommitted; #17 limitation disposition and M6 logs remain.
+
 ## 2026-12-06: Publish M6 Documentation Checkpoint (#17/#18)
 
 - Owner requested commit/push and PR for evaluation notes, operator guide and

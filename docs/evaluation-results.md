@@ -51,6 +51,8 @@ task completion, timings, errors, help requests and feedback were not documented
 This is informal project context only, not usability evidence for the current
 version. No retrospective measurements or favorable feedback are inferred.
 
-Evaluation closeout should explicitly retain this limitation. #17 remains open
-until the unmet criterion is acknowledged in tracking; it must not be checked off
-as successfully tested. A future independent operator study remains recommended.
+On December 6, the owner approved closeout with this test deferred as an explicit
+limitation. It remains not conducted, not a passed criterion. This is project-owner
+scope acceptance, not evidence of instructor approval or a course-rubric waiver.
+Functional evaluation uses the timed run and earlier link/retry acceptance records.
+A future independent operator study remains recommended.
