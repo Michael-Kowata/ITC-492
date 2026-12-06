@@ -53,6 +53,10 @@ for limitations; other smoke checks are not implied by these results.
 
 ## Maintainer Setup
 
+Start with the consolidated [setup and operations guide](../docs/operator-guide.md)
+for maintainer installation, staff workflow, cleanup, troubleshooting and the
+pending clean-install check. The notes below retain earlier development evidence.
+
 November 25 review acceptance: the owner confirmed 17 included students
 (2 in-person, 15 online), a warning-only manual duplicate, and keyboard-only
 operation. See [review evidence and limitations](../docs/roster-review-acceptance.md).

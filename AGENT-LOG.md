@@ -1,5 +1,56 @@
 # Agent Log
 
+## 2026-12-06: Publish M6 Documentation Checkpoint (#17/#18)
+
+- Owner requested commit/push and PR for evaluation notes, operator guide and
+  paper updates. Recorded timed developer run and clean-install acceptance;
+  independent usability was not conducted and cleanup remains unverified.
+- git diff --check passed. Documentation-only: local runtime tests and PDF
+  compilation not rerun. Hosted CI is checked separately after publication.
+- Refs #17/#18 only; neither issue nor M6 is closed by this checkpoint.
+
+## 2026-12-06: Clean-Install Acceptance and OAuth Clarification (#18)
+
+- Owner reported successful clean install following the guide, requested explicit
+  organization work-email test-user setup, and observed automatic OAuth client-ID
+  creation when running the project.
+- Clarified current testing setup versus other OAuth audiences, operator test
+  users versus student respondents, and no manual OAuth client/secret creation.
+  Updated paper and guide without inferring cleanup/recovery outcomes.
+- Documentation-only: whitespace checked; no runtime tests or PDF build rerun.
+
+## 2026-12-06: Consolidated Setup and Operations Guide (#18)
+
+- Added docs/operator-guide.md with maintainer setup, canonical single-operator
+  workflow, control/output distinctions, authorization, troubleshooting, retained
+  state and cautious disposable-test cleanup. Linked from both READMEs and paper.
+- Checked source behavior and official Cloud project/Vision setup documentation.
+  Clean-install checklist remains pending; prior runtime acceptance is not a new
+  installation result. Independent usability remains an explicit unmet #17 criterion.
+- Preserved uncommitted #17 evidence alongside these documentation additions.
+  No runtime changes, Google setup, cleanup or PDF build performed by Codex.
+- Verified all seven source/manifest files referenced by setup exist and git
+  diff --check passed. Updated GitHub #18 deployment wording and pending check.
+
+## 2026-12-06: Independent-Operator Evaluation Limitation (#17)
+
+- Owner reported no expected access to an independent operator and an earlier
+  unrecorded peer demonstration of an alternative working version.
+- Updated evaluation notes and paper method/results: independent study not
+  conducted, criterion unmet; demonstration is context only. No participant
+  results, timings or feedback invented. #17 remains open for explicit closeout.
+- Documentation-only: git diff --check passed; runtime tests/PDF build not rerun.
+
+## 2026-12-06: M6 Timed Run Evidence (#17)
+
+- Owner reported approximately 5:50 elapsed, two manual edits, 17 Forms, no
+  errors/help needed in a fresh run using the existing sample screenshot.
+- Added docs/evaluation-results.md and paper results, distinguishing self-timed
+  developer operation from independent usability and earlier OCR accuracy evidence.
+  Did not infer edit categories, exact deployment revision or per-stage timings.
+- Documentation-only: git diff --check passed; runtime tests and PDF build not
+  rerun. Independent-operator evaluation and #17 closeout remain pending.
+
 ## 2026-11-30: M5 Closeout
 
 - Verified #15/#16 closed and PR #56 merged as 815655b. Reviewed October 19-
