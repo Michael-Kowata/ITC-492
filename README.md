@@ -54,8 +54,8 @@ application, and response aggregation are outside the initial scope.
 - GitHub issues and milestones: published; update task status and due dates on GitHub.
 - Development timeline: foundation work from September 14, 2026; M1 completed October 28. M2-M7 run October 29-December 7, 2026, with final delivery on December 7.
 - Wiki: all six pages published to GitHub Wiki; no duplicate local wiki files.
-- M1-M5 complete. M5 closed November 30 after acceptance and historical log review;
-  M6 evaluation/documentation is next. Only proposal and final presentations are required.
+- M1-M6 closed. M6 closed December 6 with independent usability explicitly deferred,
+  not passed. M7 final delivery is next. Only proposal and final presentations are required.
 - Weekly reports: week 4 records project setup and the scope change.
 - Evidence: OCR output and comparison in `sandbox/google-cloud-vision/observations/`; proposal presentation artifacts and living paper available.
 

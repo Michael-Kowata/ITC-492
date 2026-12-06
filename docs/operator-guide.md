@@ -4,7 +4,8 @@ Audience: a maintainer installs the script; student IT staff operate one canonic
 control spreadsheet, one operator at a time. Routine operation does not require
 source editing. This guide describes the current prototype, not a packaged add-on.
 The owner reported a successful clean install using this guide on December 6.
-Detailed cleanup/recovery outcomes from that installation remain separately unreported.
+The owner also completed the disposable cleanup check on December 6; recovery
+evidence remains separately recorded in the recovery trial.
 
 ## What Is Stored Where
 
@@ -175,11 +176,22 @@ from the overall report where not explicitly supplied.
 | Date and source commit | December 6, 2026; exact deployed commit not supplied |
 | Fresh control Sheet; approved test Cloud setup | Clean install reported successful; detailed configuration not supplied |
 | Authorization and sidebar opening | Overall installation accepted; work-email test-user step clarified |
-| Fictional screenshot, correction and approval | Pending |
-| Output/Forms, names, links and respondent submission | Pending |
-| Progress/retry behavior | Pending; distinguish actual retry from complete-run check |
-| Disposable cleanup; template/unrelated resources intact | Pending |
+| Fictional screenshot, correction and approval | Earlier workflow/timed-run evidence; not separately itemized for the fresh install |
+| Output/Forms, names, links and respondent submission | Existing Form/link acceptance; not separately itemized for the fresh install |
+| Progress/retry behavior | Existing recovery trial evidence; no additional fresh-install retry claimed |
+| Disposable cleanup; template/unrelated resources intact | Passed by owner report December 6; details below |
 | Missing instructions, errors or help required | Owner requested clearer test-user enrollment and automatic OAuth client-ID guidance; addressed |
 
 Do not put private resource IDs or credentials in this public record. Report actual
 outcomes before closing #18. Evaluation evidence lives in [evaluation results](evaluation-results.md).
+
+### Cleanup Acceptance: December 6
+
+The owner confirmed completing all supplied cleanup steps: identified the
+disposable run, checked its subfolder contents, moved only its output spreadsheet
+and generated Forms subfolder to Trash without emptying Trash, and verified the
+original template/questions, control Sheet, parent folder and unrelated files
+remained intact. Cancel review retained the staging tab, which was then manually
+deleted as instructed. Saved properties were not cleared and the deleted run was
+not retried. This is owner-reported disposable-test cleanup, not secure erasure
+or validation of organization-wide retention procedures.

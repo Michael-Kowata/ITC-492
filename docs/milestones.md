@@ -26,7 +26,7 @@ attention; any scope or date changes must be recorded explicitly.
 | M3 | Screenshot extraction and review | 2026-11-05 | 2026-11-11 | Closed on GitHub |
 | M4 | Sheet and individual form creation | 2026-11-12 | 2026-11-18 | Completed November 29; historical target retained |
 | M5 | Link matching and recovery | 2026-11-19 | 2026-11-25 | Completed November 30; historical target retained |
-| M6 | Evaluation and documentation | 2026-11-26 | 2026-12-02 | Planned |
+| M6 | Evaluation and documentation | 2026-11-26 | 2026-12-02 | Closed December 6 with independent usability deferred |
 | M7 | Final delivery | 2026-12-03 | 2026-12-07 | Planned |
 
 M1's current date reflects actual completion retrospectively; it is not a claim
@@ -36,6 +36,11 @@ upload and staging-tab approval. M4-M5 create output forms and correct links
 with recovery. M6 evaluates behavior, and M7 completes the paper and release.
 
 ## Change History
+
+December 6 closeout: functional evaluation, clean installation, operator guide
+and disposable cleanup accepted by owner report. Independent-operator study was
+not conducted; owner approved documented deferral, not a test pass or course waiver.
+Weeks 11/12 reviewed against historical evidence. M7 final delivery remains December 7.
 
 November 30 closeout: #15/#16 closed and PR #56 merged as 815655b with passing
 hosted checks. Week 9 records no work logged; week 10 records evidenced paper,
@@ -117,4 +122,5 @@ presentation date independently of development targets.
 [GitHub Milestones](https://github.com/Michael-Kowata/ITC-492/milestones) hold
 current dates and issue status. Milestone branches are created or updated from
 main before work begins and deleted after completion. M1 is closed and its
-branch has been removed. M2-M5 are complete; M6 evaluation and documentation are next.
+branch has been removed. M2-M6 are closed; M6 retains a documented usability
+limitation. M7 final delivery is next.
