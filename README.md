@@ -14,6 +14,8 @@ and scale evaluation remain follow-up work.
 
 ## Focused Scope
 
+Installation and daily use: [Setup and operations guide](docs/operator-guide.md).
+
 1. Upload a Zoom Participants panel screenshot from the computer through a Sheets sidebar.
 2. Extract names with OCR and require staging-tab review before creating the output roster and student forms.
 3. Create a Google Sheet from the approved roster.
