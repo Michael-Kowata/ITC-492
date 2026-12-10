@@ -1,5 +1,10 @@
 \section{Requirements and Data Handling}
 \subsection{Functional Baseline}
+The output is an individual form per approved student, supporting intended uses
+such as tests and peer-review forms. The application copies the selected template;
+it does not assign peer reviewers or aggregate their responses. Recorded test-form
+checks are not separate evidence of a peer-review-specific acceptance trial.
+
 The requirements below summarize the identifiers maintained in
 \texttt{docs/requirements.md}. Acceptance is based on observable behavior.
 
@@ -31,6 +36,20 @@ and without developer intervention.
 \end{center}
 
 \subsection{Attendance Priority}
+Attendance mode affects test administration. Student IT assistants are responsible
+for marking in-person participants in Zoom with \texttt{- IP}. According to the
+owner, all in-person test takers belong to testing group 1. Online students may
+be assigned to group 1 or group 2; a second group is used when more than eight
+students test online, which the owner describes as usual in this setting.
+The owner clarified that, when more than eight students attend online, staff
+randomly assign those online students to group 1 or group 2. No balancing or
+per-group capacity rule was specified.
+
+The application preserves attendance and prioritizes in-person entries, but does
+not assign group numbers, enforce an eight-person limit or schedule access.
+Those decisions remain with staff. Online attendance is not synonymous with
+membership in group 2.
+
 The project owner specified that IT Support and Instructor entries are excluded
 from the student roster. The suffix \texttt{- IP} denotes in-person attendance
 and is preserved in roster names but omitted from copied Form titles and Drive
@@ -45,21 +64,21 @@ mechanism. The current fixture has 19 visible rows and an expected roster of
 not measured OCR or Form-generation results.
 
 \subsection{Approval and Privacy}
-Copied Form titles and Drive filenames will use student name followed by a
+Copied Form titles and Drive filenames use student name followed by a
 separator and the template Form title, removing only the student's trailing
 \texttt{- IP}. Preserve internal hyphens and roster attendance metadata.
 For example, \texttt{Riley Carter - IP} becomes
 \texttt{Riley Carter - OSHA Final Exam} for template \texttt{OSHA Final Exam}.
 Snapshot the template title for retries and leave the template unchanged.
-Duplicate titles still require distinct Form IDs. This is planned behavior.
+Duplicate titles still require distinct Form IDs. This behavior is implemented.
 
 The control spreadsheet is the working surface; the generated roster is a
 separate deliverable. Cancellation before approval must not create an output
-roster or student forms. Temporary OCR resources may already exist and must
-follow a documented cleanup policy on success, failure, and cancellation.
+roster or student forms. OCR uses inline requests rather than temporary Drive
+files; this does not establish cloud-side retention guarantees.
 
 Real screenshots, rosters, credentials, and exported run state must not enter
 version control. Local ignore rules support this policy but do not replace
-review of staged files. Cloud permissions, retention, and cleanup mechanisms
-remain design decisions to validate. A form bearing a student's name does not
+review of staged files. The operator guide documents permissions and disposable
+cleanup; long-term retention remains a limitation. A form bearing a student's name does not
 authenticate the respondent; access settings must be tested separately.

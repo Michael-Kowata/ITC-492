@@ -7,7 +7,7 @@ bibliography includes Google's platform documentation, Smith's Tesseract paper,
 the CRNN and PP-OCR preprints, and Tesseract.js software documentation. The paper
 distinguishes research findings from implementation guidance and project inferences.
 
-The paper is a living proposal and development report, with a title page,
+The paper is the final report, with a title page,
 contents page, numbered sections, references, and an appendix. Update design
 and evaluation sections as work happens; do not wait until the final milestone.
 Keep planned behavior distinct from implementation and measured results.
@@ -22,9 +22,12 @@ Edit the file for the topic you are working on:
 | `introduction.tex` | Problem, objectives, and scope |
 | `related-work.tex` | OCR research and scripting background |
 | `requirements.tex` | Requirements and data handling |
-| `design.tex` | Proposed workflow and components |
-| `evaluation.tex` | Planned tests and measurements |
+| `design.tex` | Implemented workflow and components |
+| `data-flow.tex` | Architecture diagram, data movement and resource boundaries |
+| `recovery.tex` | Saved states and recorded three-student retry walkthrough |
+| `evaluation.tex` | Evaluation protocol and unperformed study limitations |
 | `results.tex` | Evidence, presentation feedback, and limitations |
+| `traceability.tex` | Requirements-to-evidence table and coverage limits |
 | `development-plan.tex` | Development and ongoing documentation plan |
 | `conclusion.tex` | Conclusions and future work |
 | `appendix.tex` | Supporting artifacts |
@@ -47,3 +50,10 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 Add citations with `\cite{key}` when real sources are entered. Follow the
 instructor's formatting requirements when they are available.
+
+Final-delivery checks are tracked in `docs/release-checklist.md`. On December 10,
+the owner reported successful compilation to 26 pages and reviewed the result
+as looking good, requesting removal of the draft label. This is owner-reported
+PDF review, not an independent Codex visual inspection. Recompile after the
+status-label edits to produce the final PDF. Release publication and presentation
+delivery are tracked separately.

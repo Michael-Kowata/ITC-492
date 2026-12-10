@@ -2,21 +2,32 @@
 \maketitle
 \thispagestyle{empty}
 \begin{abstract}
-This project proposes a Google Apps Script application that converts a screenshot
-of Zoom's Participants panel into a reviewed student roster and a separate Google
-Form for each approved roster entry. An instructor will upload the screenshot
-through a sidebar in a control spreadsheet, correct extracted names, and approve
-generation of the output spreadsheet and personalized form copies. The project
-targets repetitive transcription, copying, and link-matching work while retaining
-human review where optical character recognition (OCR) may be inaccurate.
-This report documents the accepted baseline, planned architecture, requirements,
-and evaluation method. The proposal presentation has been reported as successful
-by the project owner. Sidebar upload and Cloud Vision OCR are implemented and
-owner-tested. One owner-supplied output matches 18 of 19 reference display rows
-exactly, with a split attendance suffix. This limited observation motivates human
-review; roster approval, Form generation, and broader evaluation remain pending.
+Student IT assistants currently prepare individual classroom forms by checking attendance,
+selecting the appropriate class template, manually copying and renaming Google
+Forms, organizing them in Drive, and entering matching student names and responder
+links in a Google Sheet. The project owner estimates that this process takes
+15--25 minutes depending on class size and assistant experience; this estimate
+is workplace context, not a controlled timing baseline. The project aims to
+replace these repetitive preparation steps while retaining human review.
+Intended uses include tests and peer-review forms, rather than tests alone.
+
+Student Roster Form Automation is a Google Apps Script application that converts
+Zoom Participants screenshots into a human-reviewed roster and a distinct Google
+Form for each approved student. A Sheets sidebar accepts local images, requests
+Google Cloud Vision OCR, and guides correction and approval before creating
+published copies and matching responder links. Stable entry identifiers and
+persisted progress support retries without repeating completed work; ambiguous
+creation outcomes stop for inspection.
+
+An initial fictional-name fixture yielded 18 of 19 exact display-row matches
+(94.7\%), with one split attendance suffix. In a separate developer-operated run,
+17 Forms were generated in approximately 5 minutes 50 seconds, including two
+manual edits, with no reported errors or requests for help. Owner-reported checks
+also covered independent responses, respondent access, retry, installation and
+disposable cleanup. These observations demonstrate feasibility for the tested
+workflow, not general OCR accuracy or measured time savings. The planned
+independent-operator study was not conducted.
 \end{abstract}
 \vfill
-\noindent\textbf{Document status:} Living proposal and development report.
-Planned behavior is distinguished from completed work throughout the paper.
+\noindent\textbf{Document status:} Final report.
 \end{titlepage}

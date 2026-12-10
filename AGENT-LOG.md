@@ -1,5 +1,134 @@
 # Agent Log
 
+## 2026-12-10: Final Delivery Checks and Weekly Log Closeout
+
+- Reviewed weeks 13/14 against repository commits; published Wiki Log commit
+  8240ece and closed #33/#34 with evidence links. December continuation is
+  recorded separately, including confirmed December 7 presentation delivery.
+- Reran all eight mock suites in injected JavaScript execution: 399 assertions
+  passed. Native local Node, live Google reruns and browser rendering not claimed.
+- Updated archived title slide after presentation; README identifies post-talk
+  changes rather than asserting an exact delivered deck revision.
+- Release blocked on receipt of final recompiled PDF and reviewed merge target.
+  Owner requested final packaging; PDF not present locally and requested from
+  owner. #19/#20 remain open pending final artifacts and release.
+
+## 2026-12-10: Repository-Open Presentation Confirmation (#20)
+
+- Owner confirmed the repository was kept open during the December 7
+  presentation/demo and issues, milestones and pull requests were shown.
+- Updated presentation delivery record and release checklist. No demonstrated
+  source revision or additional live application result inferred.
+- Verification: whitespace check passed. Release publication remains pending;
+  no GitHub issue closed or remote tracking changed by this update.
+
+## 2026-12-10: Final Presentation Delivery and M7 Status
+
+- Owner confirmed final presentation delivery on December 7, 2026. Updated
+  presentation record and release checklist without assuming demonstrated commit,
+  repository-open demo outcome, audience details or feedback.
+- GitHub checks: #19, #20, #33 and #34 remain open; release list is empty.
+  Final-delivery changes remain uncommitted on task/19-final-delivery.
+- Recorded owner-reported 26-page compilation separately from pending final
+  label recompilation and independent PDF inspection. Later paper work is not
+  backdated to the December 7 delivery target.
+- Verification: whitespace check passed. No issue closed or release published.
+
+## 2026-12-10: Final Paper Status (#19)
+
+- Owner reported a compiled 26-page PDF, reviewed it as looking good and
+  requested removal of draft wording.
+- Removed draft labels from the paper date/status and updated paper README;
+  retained draft-roster terminology and separately pending release notes.
+- Verification: whitespace check passed. PDF compilation/review is owner-reported,
+  not independently inspected by Codex. Recompile after these label edits.
+- No release publication or presentation delivery claimed.
+
+## 2026-12-10: Technical Depth and Evidence Mapping (#19)
+
+- Added separate paper sections for a LaTeX data-flow diagram and resource
+  boundaries, saved-state recovery with the recorded three-student walkthrough,
+  and an R01-R15 requirements-to-evidence table with explicit limitations.
+- Used existing source and acceptance records; no new live outcomes, interface
+  screenshots, independent usability evidence or page-count claim added.
+- Updated main document inputs/date and paper file map. Added longtable for
+  a multipage evidence table without changing margins or font size globally.
+- Checks: whitespace passed; all 13 section inputs, citation keys, internal
+  references and environment balance checked successfully. No LaTeX compiler
+  available locally; PDF compilation, pagination and visual review pending.
+- Owner acceptance pending. Changes not committed or published by this step.
+
+## 2026-12-10: General Form Use Cases (#19)
+
+- Owner clarified that intended uses include peer-review forms as well as tests.
+- Updated abstract, introduction, design and requirements terminology; retained
+  test-specific attendance procedures and historical verification terminology.
+- No peer assignment feature or peer-review acceptance result claimed.
+- Verification: whitespace check passed; PDF rebuild and owner review pending.
+
+## 2026-12-10: Manual Workflow in Abstract (#19)
+
+- Added the existing manual attendance, template selection, copying, naming,
+  Drive organization and roster-link preparation process to the abstract.
+- Attributed the 15-25-minute estimate to the owner and distinguished it from
+  a controlled timing baseline; no measured savings or workplace adoption claimed.
+- Verification: whitespace check passed. Abstract pagination and PDF review
+  require recompilation; no new page count asserted.
+
+## 2026-12-09: Input Selection and Attendance Rationale (#19)
+
+- Technology follow-up: owner identified existing Google ecosystem integration
+  as the rationale for Apps Script and Cloud Vision. Expanded paper design and
+  requirements context, separating workplace fit from comparative performance
+  claims and retaining configuration/training trade-offs. Whitespace check
+  passed; no runtime changes. PDF rebuild and review remain pending.
+
+- Follow-up: owner clarified random staff assignment of online students to
+  groups 1/2 above eight online attendees. Emphasized day-one capture as the
+  attendance snapshot for later preparation, not continuous synchronization.
+  Updated paper and requirements; no group-assignment feature added.
+
+- Owner explained sensitive extra roster fields, delayed roster updates,
+  staff-maintained Zoom attendance markers and testing-group practices.
+- Codex expanded paper design and attendance requirements, and recorded the
+  rationale in requirements documentation. No runtime changes.
+- Kept screenshots as personal data sent to Cloud Vision; separated current
+  ordering from unimplemented group assignment and unspecified allocation rules.
+- Checks: whitespace and wording against owner account. PDF rebuild and owner
+  review remain pending.
+
+## 2026-12-09: Workplace Context for Final Paper (#19)
+
+- Follow-up: owner reports typically 20 students per class, ranging from 5 to
+  30. Added to introduction and evaluation context, explicitly distinguishing
+  expected workloads from the 17-student timed run and validated capacity.
+
+- Owner described manual class/template selection, copying, Drive placement,
+  naming and student-to-link roster assembly, estimating 15-25 minutes depending
+  on class size and assistant speed. Future workplace replacement is the goal.
+- Codex expanded the introduction with the existing process and intended
+  transition; recorded estimate provenance in evaluation documentation.
+- Kept the estimate separate from the measured developer run; no percentage
+  saving, routine adoption or additional usability result is asserted.
+- Verification: checked wording against the owner's account and whitespace.
+  PDF recompilation, pagination and owner review remain pending.
+
+## 2026-12-06: M7 Final Delivery Preparation (#19, #20)
+
+- Codex created `task/19-final-delivery` from merged M6 closeout `2098378`.
+- Updated paper title, abstract, implemented design, conclusion and stale status
+  prose; preserved chronological results and independent-usability limitations.
+- Added eight final-presentation slides, a repository-open rehearsal/delivery
+  record, and release checklist/draft notes. No presentation delivery, release
+  publication or new live test is claimed.
+- Checks: `git diff --check` passed; all ten LaTeX input sections resolved,
+  citation keys resolved and environments balanced. Slide JavaScript syntax
+  passed in the tool runtime; eight slides present and fixture path exists.
+- Limitations: no local LaTeX toolchain; PDF build/visual review and browser/
+  projector rehearsal remain pending. Runtime source unchanged; mocks not rerun.
+- Human acceptance: pending review of final draft, slides and release gates.
+  M7 issues remain open; no release tag or publication performed.
+
 ## 2026-12-06: M6 Closeout with Explicit Usability Limitation
 
 - Owner approved publishing cleanup acceptance, deferring the unavailable

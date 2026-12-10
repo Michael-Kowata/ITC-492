@@ -1,0 +1,86 @@
+\section{Requirements-to-Evidence Traceability}
+\label{sec:traceability}
+Table~\ref{tab:traceability} connects the requirements to their implementation
+and recorded evidence. Owner reports describe live observations supplied by the
+project developer/operator; they are not independent usability studies. Mocked
+checks exercise application logic without establishing live Google behavior.
+Evidence is intentionally scoped to the tested case rather than reduced to a
+single pass label for an entire requirement.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{p{0.10\textwidth}p{0.25\textwidth}p{0.32\textwidth}p{0.23\textwidth}}
+\caption{Requirement coverage and remaining boundaries. Identifiers correspond
+to \texttt{docs/requirements.md}.}\label{tab:traceability}\\
+\hline
+\textbf{IDs} & \textbf{Implementation} & \textbf{Recorded evidence} & \textbf{Boundary}\\
+\hline
+\endfirsthead
+\hline
+\textbf{IDs} & \textbf{Implementation} & \textbf{Recorded evidence} & \textbf{Boundary}\\
+\hline
+\endhead
+\hline
+\endfoot
+R01 & Local upload, OCR and batch processing. & Owner confirmed JPEG processing,
+batch operation and explanatory rejection of oversized, corrupt and text-free
+inputs. & One scored OCR fixture; not broad layout or image-quality coverage.\\
+R02 & Editable inclusion, names and attendance before approval. & Owner obtained
+17 included students, two in-person and 15 online, after review. & Corrections
+remain a human responsibility.\\
+R03 & Stable entry IDs rather than name keys. & Duplicate-name acceptance
+produced distinct Forms and links without extra copies on repeat. & Cross-image
+overlap suppression may require manual addition of distinct same-name students.\\
+R04 & Separate output Sheet and saved output identity. & Two-student output was
+created in the selected folder; repeated creation returned the same Sheet. &
+Live partial Sheet-creation failures were not injected.\\
+R05 & Per-entry template copies, naming and saved IDs. & Owner confirmed distinct
+IDs, intended titles/filenames, template format and unchanged source. & Not an
+exhaustive audit of every possible Form setting.\\
+R06 & Separate Forms and response sets. & Small trial progressed through one/zero
+and one/one responses, each containing its intended answer. & Limited tested
+pair, not broad response-load evaluation.\\
+R07 & Entry-ID-based responder-link mapping. & Owner opened every link in the
+small roster using a student-representative account and confirmed mapping. &
+Account category for that check was not specified.\\
+R08--R09 & Saved progress, guarded retry and explicit unknown-outcome stop. &
+Three-student retry preserved the first copy and response; mocks covered
+additional persistence and write failures. & Unknown outcomes require inspection;
+live retry was between requests, not an injected service failure.\\
+R10 & Fictional-name fixtures, private-data exclusions and cleanup guide. &
+Owner confirmed disposable cleanup preserved template, control Sheet and unrelated
+resources. & Trash cleanup is not secure erasure or a retention guarantee.\\
+R11 & Resource-link validation and run configuration snapshot. & Owner confirmed
+valid/invalid link behavior and successful output placement; mocks check guards.
+& No exhaustive organization-policy matrix.\\
+R12 & Publication under template policy without public roster sharing. & Owner
+confirmed automatic publication and access; M2 included signed-out and external
+account submissions. & Results depend on tested policy; name/email answers do
+not authenticate identity.\\
+R13 & Guided sidebar and editable review sheet. & Owner confirmed setup, compact
+review and routine operation; clean installation reported December 6. &
+Independent non-technical operator evaluation was not conducted.\\
+R14 & Document-scoped state and review reset. & Owner confirmed cancellation or
+completion did not carry approval into a new review. & One active operator;
+not a concurrent-use guarantee.\\
+R15 & Labeled controls, feedback and recovery actions. & Owner confirmed Tab-only
+operation and successful retry without duplicate resources. & No comprehensive
+accessibility audit; independent-completion criterion remains unmet.\\
+\end{longtable}
+\endgroup
+
+The strongest evidence combines observable output with a preservation check:
+not merely that new Forms appeared, but that existing responses and source
+resources remained intact. Conversely, a successful mock assertion or progress
+message alone cannot establish respondent access, correct answers or usability.
+This distinction explains why the project retains separate live acceptance notes
+alongside automated checks.
+
+The table also bounds interpretation of the expanded intended use. Copying a
+peer-review template fits the same form-generation workflow, but no separate
+peer-review-specific acceptance trial has been recorded. Similarly, expected
+classes of 5--30 students describe the workplace, while the timed run covered
+17 students. Future evaluation should address these gaps directly rather than
+reinterpret existing observations as coverage of untested conditions.

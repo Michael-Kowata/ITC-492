@@ -18,3 +18,6 @@ questions received, and follow-up issues.
 - Record feedback and create follow-up issues with milestones.
 
 Proposal: [September 28 deck and notes](2026-09-28-proposal/README.md).
+
+Final: [draft slides and demonstration checklist](final/README.md).
+Release: [delivery checklist](../docs/release-checklist.md).

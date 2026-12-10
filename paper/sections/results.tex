@@ -3,9 +3,9 @@
 The repository contains a defined scope, acceptance criteria, GitHub issue and
 milestone tracking, published Wiki pages, experiment templates, an agent log,
 and presentation artifacts. These demonstrate project preparation, not the
-correctness of the proposed automation. One owner-supplied OCR text sample has
-been compared with the reference; runtime and production recovery remain
-unmeasured. Separate two-student Form-copy trial results are reported below.
+correctness of the automation by themselves. The following chronological record
+distinguishes early trials from subsequent production-path checks, recovery tests
+and the December timed run. Earlier assertion counts describe earlier revisions.
 
 On November 8, 2026, the owner reported that the sidebar setup worked and that
 valid links were accepted while invalid links were rejected. This is a limited
@@ -47,10 +47,9 @@ The owner reported successful editable review/approval, the compact sidebar,
 and three-image batch processing. The supplied approval summary contained 17
 included entries, three excluded OCR rows, two in-person students, and 15 online
 students. These are owner-reported checks, not independent usability results.
-The latest change skips exact cross-screenshot overlaps; live confirmation
-remains pending. Distinct same-name students may require manual addition.
-Production Form generation is not yet validated; the separate feasibility trial
-is described below.
+The implementation skips exact cross-screenshot overlaps. Distinct same-name
+students may require manual addition. Subsequent production Form-generation
+checks are reported separately below.
 
 On November 25, the owner confirmed that the correction/exclusion workflow
 produced 17 included students, two in-person and 15 online. A manually added
@@ -198,7 +197,7 @@ checks, this supports the implemented respondent workflow for the tested case.
 The owner subsequently confirmed that every link in the small test roster opened
 and matched its corresponding generated Form using the student-representative
 account. This completes the focused live acceptance check for issue \#15;
-commit and PR integration remain pending. The account category was not specified,
+PR \#55 merged as \texttt{8482106}. The account category was not specified,
 and general access across account policies is not inferred.
 
 \subsection{M5 Recovery Prototype}
@@ -270,7 +269,7 @@ to write the paper as the project develops and to organize it as a report across
 multiple pages rather than leave it as a single-page outline. This revision
 responds by expanding the proposal, separating major topics, and establishing
 an ongoing documentation process. The actual delivery date and demonstrated
-commit have not been independently confirmed in this draft.
+commit have not been independently confirmed for this report.
 
 \subsection{Limitations}
 The sidebar now includes a server-side Cloud Vision request and a raw-text

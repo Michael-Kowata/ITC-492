@@ -1,113 +1,121 @@
-\section{Proposed Design}
-\subsection{Selected OCR Service}
-Google Cloud Vision OCR was selected for the initial trial on November 8, 2026.
-The proposed integration sends image content from Apps Script to the synchronous
-Vision API, beginning with \texttt{TEXT\_DETECTION}. Inline image requests do not
-require creating a Drive file; images are nevertheless transmitted to Google
-for processing\cite{googleCloudVisionOcr}. The owner reports a working connection
-and supplied one OCR output for comparison; broader configuration and recognition
-testing remain pending. Credentials must not be exposed in
-the sidebar or distributed spreadsheet template. Service selection is not an
-experimental result.
+\section{Implemented Design}
+\subsection{Technology Selection and Input Alternatives}
+The existing workplace process already uses Google Forms, Drive for
+file organization and Sheets for student-to-link rosters. The owner identified
+integration with this existing Google ecosystem as a primary reason for choosing
+Apps Script. The project is intended to improve the preparation process within
+those tools rather than replace the organization's testing and storage platforms.
+Apps Script connects the resources through a spreadsheet-bound interface, keeping
+the control surface and generated artifacts within the established workflow.
 
-\subsection{User Workflow}
-\begin{enumerate}
-\item Open a custom menu in the control spreadsheet and display the sidebar.
-\item Supply the template Form owner/editor link and destination Drive folder
-link. Resolve and confirm both resources and verify required permissions.
-\item Select a local Zoom Participants screenshot and validate the upload.
-\item Extract visible names, excluding interface controls and role/self labels.
-\item Review and correct the roster in a staging tab, then explicitly approve it.
-\item Create the separate roster spreadsheet and copy the template for each entry.
-\item Prepare each copy under the organization's template access policy and verify access;
-copying a file alone is not evidence that students can submit responses.
-\item Write each responder link and completion status to its corresponding row.
-\end{enumerate}
+The choice of Google Cloud Vision follows the same integration rationale: it
+provides the OCR component called by the Apps Script workflow, while Forms,
+Drive and Sheets remain responsible for the resulting classroom artifacts.
+The division of responsibilities is deliberate. OCR extracts candidate text;
+the application handles review, approval, copying and link mapping. Selection
+was based on fit with the workplace environment, not a comparative experiment
+demonstrating superior accuracy or lower cost than alternative OCR engines.
 
-\subsection{Guided Instructor Interface}
-A reusable control-spreadsheet template will provide a sidebar guiding instructors
-through setup, upload, review, generation, and results. Setup resolves the two
-resource links to recognizable names and preserves editable settings. The review
-step shows the approved roster count before explicit confirmation. Generation
-shows progress and per-entry status; completion exposes the output roster link
-and actionable recovery for failed entries. Routine use requires no source-code
-changes. Labeled controls, keyboard access, and textual status are design requirements.
+Remaining within the Google ecosystem does not eliminate deployment work.
+The linked Cloud project, API enablement, billing and operator authorization
+still require configuration. The operator guide therefore separates installation
+from routine classroom operation. Dependence on Google services and their access
+policies remains a trade-off, rather than evidence that integration is automatic
+or that staff need no training.
 
-Student IT staff use one canonical control spreadsheet with document-scoped
-state, one active operator at a time. Reuse requires explicit review completion
-or cancellation and safe session handoff. Authorization still applies to each
-operator; cross-copy isolation does not establish same-document concurrency safety.
-These are proposed interaction and deployment choices, not a completed interface.
+The owner considered a roster-file upload as an alternative input. The workplace
+roster contains addresses and telephone numbers alongside student names, as
+reported on December 9. These extra fields are unnecessary for creating named
+form copies. A focused Participants-panel screenshot was preferred to avoid
+importing this unrelated information. OCR converts the visual list into entries
+for review and generation. This is a data-minimization rationale, not a claim
+that screenshots are free of personal information: names remain personal data,
+extra content may be captured accidentally, and images are sent to Cloud Vision.
+Operators must inspect and crop inputs appropriately.
 
-\subsection{Components and Recovery}
-The multi-screenshot extension appends OCR results to one draft while preserving
-corrections and entry IDs. Source filenames and upload IDs track provenance;
-repeated appends of a retained upload ID do not duplicate rows. Up to three images
-can be selected for sequential processing with per-image failures and retry.
-Exact name/attendance matches across screenshots are omitted before appending,
-with a per-image skipped count. Users must manually add distinct same-name students
-if skipped; this is a known identity-ambiguity limitation.
-within-image duplicates and uncertain matches remain for manual review. Additions
-invalidate approval. The prototype now permits 300 staging rows and chunked
-approval storage. Review, compact layout, and batches were owner-tested; the
-latest exact-overlap skipping change awaits live confirmation.
+The choice also reflects attendance changes. The owner reports that the
+administrative roster may lag withdrawals, late enrollment and changes between
+registered and actual attendance mode. Student IT assistants maintain Zoom
+display names using \texttt{First Name Last Name - IP} for in-person attendees.
+A screenshot taken on the first day of class captures this staff-maintained
+operational list after staff account for late additions, withdrawals and actual
+attendance mode. The intended benefit is to carry that day-one information into
+later form preparation rather than rely on a roster-file upload that may not
+yet reflect those differences. The motivation is therefore both minimizing
+unnecessary personal information and selecting an input that reflects the
+observed class, not merely converting one file format into another.
 
-The review prototype writes draft entries into a control-sheet staging tab with
-inclusion checkboxes, editable names, attendance selection, and original OCR hints.
-Ambiguous suffixes require correction or exclusion before approval. New entries
-receive stable IDs; duplicate display names remain separate. Approval stores a
-document-scoped snapshot only after comparing the current roster with the preview
-fingerprint. Changes invalidate approval. Cancellation retains the staging tab
-but clears active approval. The owner confirmed the original review works; it does
-not itself generate Forms. The subsequent output and copy steps now implement
-generation, while broader recovery remains deferred.
+The screenshot is a point-in-time record, not a continuously synchronized roster.
+Changes after capture still require staff review and correction; capturing day-one
+attendance does not establish that it remains accurate through test day.
 
-Initial scaffold source files include \texttt{Code.gs} for the menu and sidebar,
-\texttt{Sidebar.html} for the upload interface, and \texttt{appsscript.json}
-for configuration. The sidebar provides resource-link format checks and a local
-image preview, with an explicit action to send the image through Apps Script to
-Cloud Vision and display raw text. It does not verify resource permissions or
-create output files. The owner reports successful live OCR output; quantitative
-evaluation beyond the first sample remains pending. Privacy-reviewed fictional-name
-fixtures are versioned with the source; real screenshots and reference rosters
-remain outside version control. The provisional preview limit is 5 MiB, subject
-to the upload and OCR trials.
-Persistent run records should associate a run identifier and stable entry
-identifier with the name, form identifier, responder URL, and processing status.
-Names alone cannot be keys because two students may share the same display name.
+Zoom is not thereby an authoritative enrollment or identity source. Only visible
+entries are captured, labels may be incorrect, and OCR can misread them. Manual
+review remains necessary before approval. A future structured import containing
+only necessary fields could be reconsidered if it also provides current
+attendance; not every file-import approach necessarily has these drawbacks.
 
-A failed request after copying a form but before recording its identifier can
-cause a duplicate on retry. The implementation must reconcile existing resources
-before repeating creation; a local success flag alone is insufficient. The
-storage mechanism and reconciliation method will be selected and tested in M2.
-Cloud Vision is selected and initial scopes and a 5 MiB input cap are implemented;
-execution-limit and independent-account validation remain open.
+\subsection{Architecture and Workflow}
+A Google Sheets-bound Apps Script application provides the operator interface.
+\texttt{Code.gs} supplies the menu and OCR endpoint; \texttt{Sidebar.html}
+coordinates upload and server calls. \texttt{Review.gs} manages review and approval,
+\texttt{Batch.gs} handles multiple screenshots, \texttt{Output.gs} creates the
+output roster, and \texttt{Forms.gs} generates copies and reports progress.
 
-\subsection{Configuration and Student Access}
-The template and destination folder are the two required configuration inputs.
-The output roster stays in the selected destination; new Form copies go into a
-dedicated subfolder. Both visible names use the template title without run IDs.
-Internal run and entry IDs remain the identity keys, so equal display names do
-not merge distinct resources. Each approved run retains resolved resource IDs
-and the template title so retries do not use changed sidebar settings.
-The original template remains unchanged.
+The operator supplies a template Form editor link and destination folder link,
+then selects up to three local PNG/JPEG images per batch, each at most 5 MiB.
+Images are sent inline to Cloud Vision \texttt{TEXT\_DETECTION}; no screenshot
+file is created in Drive, although content is transmitted to Google for
+processing\cite{googleCloudVisionOcr}. Credentials are not embedded in the sidebar.
 
-The main application creates one copy per request, retaining its ID before
-configuration. Copies are configured while closed, then published automatically
-after approval checks. Publication and response acceptance are checked before
-writing the link and status. A persisted configured phase avoids reconfiguring
-a published copy during retries. Completed copies are reused without mutation;
-ambiguous creation outcomes stop for inspection instead of blind recopying.
+OCR results populate an editable staging tab with inclusion, name, attendance
+and source information. Exact cross-image name/attendance overlaps are skipped.
+Uncertain suffixes require correction or exclusion. Distinct same-name students
+may require manual addition when overlap suppression cannot distinguish them.
+The compact sidebar summarizes the roster while the sheet holds the full list.
+Approval records a snapshot; changed entries invalidate approval.
 
-The design distinguishes form creation, publication/response settings, and
-verified respondent access. Respondents are non-traditional OSHA-course learners;
-the organization controls the standard template and access settings, not
-individual instructors. Copies must preserve this policy without independently
-imposing Google sign-in or school-domain restrictions. The current policy permits
-signed-out and external personal-account submissions. Required name and email
-questions provide self-reported identification for matching responses, not
-authenticated identity. This clarification supersedes the initial sign-in baseline.
-The system must not silently broaden access after a permissions failure. Neither
-the folder nor the roster is automatically made public. Operator distribution
-of responder links remains separate from creation; automated email is out of scope.
-M2 must validate these behaviors with an intended respondent account.
+Approved entries produce a separate roster spreadsheet in the selected folder
+and individual Forms in a generated subfolder. In-person students are processed
+first. Form titles and filenames use student name followed by template title,
+omitting a trailing \texttt{- IP}; attendance remains in the roster. Visible roster
+and folder names omit run IDs, while internal IDs preserve identity. Each output
+row receives its corresponding responder link and status.
+
+\subsection{Persistence and Recovery}
+Document-scoped run records retain resolved configuration and output IDs.
+Entry IDs, rather than names, map students to copies. Each request processes one
+student and saves progress through creation, configuration and completion.
+Copies are configured while closed, then published and opened for responses;
+publication and response acceptance are checked before success is recorded.
+Persisting the configured phase avoids reconfiguring a live copy during retry.
+Completed copies are reused without modification.
+
+Progress inspection distinguishes recorded copies, saved unfinished copies and
+unstarted entries. Retry resumes known unfinished work. An unknown creation
+outcome stops for maintainer inspection rather than blindly creating another
+copy. This is bounded recovery, not automatic reconciliation of every service
+failure. A changed roster after output creation requires a new review; existing
+outputs are retained. Cancellation clears active approval but retains the staging
+tab and generated resources. Long-term property pruning is not implemented.
+
+\subsection{Deployment, Access and Privacy}
+Student IT staff operate one canonical control spreadsheet, one operator at a
+time. Installation links a standard Cloud project, enables the required APIs
+and authorizes the operator. The operator guide documents OAuth test users for
+the current testing configuration. No manual API key or client secret is used.
+Document locks do not guarantee safety against concurrent manual edits.
+
+The organization controls the template's access policy. Copies do not silently
+broaden that policy or impose new sign-in restrictions. Signed-out and external
+personal-account submissions worked in the feasibility trial under its settings;
+other policies require separate verification. Name and email answers provide
+self-reported identification, not authentication. Neither the destination folder
+nor the roster is automatically made public; distributing links remains an
+operator responsibility. Automated email, grading and response aggregation are
+out of scope.
+
+Only privacy-reviewed fictional-name fixtures are committed. Real screenshots,
+credentials and exported run state remain outside version control. Disposable
+cleanup moves selected generated resources to Trash and retains saved properties;
+it does not establish secure erasure or cloud-side retention guarantees.
