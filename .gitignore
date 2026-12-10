@@ -9,6 +9,7 @@
 !.env.example
 .clasprc.json
 .clasp.json
+*:Zone.Identifier
 
 # Python development artifacts.
 __pycache__/

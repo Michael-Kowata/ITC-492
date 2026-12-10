@@ -1,5 +1,18 @@
 # Agent Log
 
+## 2026-12-10: Supplied PDF Verification
+
+- PDF arrived during staging and was included in bdac069 alongside a Windows
+  Zone.Identifier marker. Marker contains only ZoneTransfer/ZoneId=3, no private
+  URL; subsequently untracked and ignored while retaining the local file.
+- Temporary PyMuPDF installation under /tmp confirmed 26 pages, final report
+  status, December 10 date and no extracted unresolved-reference markers.
+- Visually inspected PDF pages 1,12,13,22,23,25: abstract, diagram, recovery and
+  evidence tables, references. No clipping/overlap observed in those samples.
+  This is not an exhaustive page audit or local LaTeX rebuild.
+- The PDF receipt resolves the missing attachment blocker; merge and versioned
+  release remain pending. Paper source/runtime checks are recorded above.
+
 ## 2026-12-10: Final Delivery Checks and Weekly Log Closeout
 
 - Reviewed weeks 13/14 against repository commits; published Wiki Log commit

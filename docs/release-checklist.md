@@ -5,7 +5,7 @@ Status: preparation, not a published release. M6 closeout merged at `2098378`.
 
 December 10 status: owner reports a compiled, reviewed 26-page paper and confirms
 final presentation delivery on December 7. Final label edits require recompilation.
-Final changes remain uncommitted locally; no GitHub release is listed. December
+Final materials are committed on `task/19-final-delivery`; no GitHub release is listed. December
 8-10 paper work occurred after the original delivery target and is not backdated.
 
 ## Paper (#19)
@@ -16,6 +16,14 @@ Final changes remain uncommitted locally; no GitHub release is listed. December
 - [ ] Inspect every PDF page, contents and bibliography; resolve missing
   citations, references and overflow.
 - [ ] Record build command, source commit and reviewed PDF.
+
+Final PDF received December 10 as
+`paper/ITC_492___Student_Form_Roster_Automation.pdf`, first committed in `bdac069`.
+Inspection confirmed 26 pages and final status/date, no extracted `??` markers,
+and readable sampled abstract/diagram/tables/references pages (1, 12, 13, 22,
+23, 25). Exact external build command remains unrecorded; no local rebuild or
+full-page visual audit claimed. The final-label recompilation request is satisfied
+by the supplied PDF's final title page. The Windows download marker is excluded.
 
 ## Presentation (#20)
 
