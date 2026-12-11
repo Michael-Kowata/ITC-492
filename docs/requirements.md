@@ -1,5 +1,44 @@
 # Requirements and Acceptance Criteria
 
+## Workplace Rationale (December 9, 2026)
+
+Scope clarification, December 10: the application prepares individual forms,
+including tests and peer-review forms. Test administration is one use case, not
+the only intended purpose. This does not add peer matching, grading or response
+aggregation; peer-review-specific acceptance results have not been recorded.
+
+Apps Script connects the Forms, Drive and Sheets resources already used by staff.
+The owner selected Apps Script and Google Cloud Vision primarily to integrate
+with this existing Google ecosystem, not to introduce a replacement testing or
+storage platform. Apps Script coordinates the workflow; Vision supplies OCR.
+This is a workplace-fit rationale, not evidence of superior OCR accuracy or cost
+versus alternatives. Cloud setup, billing, authorization and operator guidance
+remain necessary despite the shared ecosystem.
+
+The owner considered roster-file input, but the workplace roster includes
+addresses and phone numbers alongside names. A focused Participants screenshot
+avoids intentionally importing those unnecessary fields. It still contains
+personal data and is sent to Cloud Vision; inspect/crop before upload.
+
+Administrative rosters may lag withdrawals, late enrollment and attendance-mode
+changes. Student IT assistants maintain Zoom names as `First Name Last Name - IP`
+for in-person attendees. This is a staff-maintained attendance signal, not identity
+or enrollment verification, and remains subject to manual review. The intended
+capture occurs on day one, after staff account for attendance differences, so
+that later form preparation can use that observed class state instead of a
+potentially outdated roster-file upload. It is a point-in-time record: changes
+after capture still need staff correction, not automatic synchronization.
+
+All in-person students are in testing group 1. Online students may be in group 1
+or 2; the owner reports use of a second group when more than eight test online.
+Staff randomly assign those online students to group 1 or 2 when there are more
+than eight; balancing and per-group capacity rules were not specified. This is
+workplace context, not a new automation requirement. Current scope preserves
+attendance and orders in-person entries first; it does not allocate groups,
+enforce group capacity or schedule access. Online does not mean group 2.
+
+## Baseline Status
+
 Status: proposed baseline, with the separate-form requirement confirmed by the
 project owner. Zoom's Participants panel is the confirmed input layout;
 The project owner accepted the revised baseline, including Apps Script and sidebar

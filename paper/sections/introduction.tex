@@ -3,9 +3,60 @@
 An instructor who needs an individual form for every student must transcribe
 names, duplicate a form template, and place the correct responder link beside
 each student. Repeating these steps creates opportunities for omitted entries,
-duplicate copies, and mismatched links. The proposed application will automate
+duplicate copies, and mismatched links. The application automates
 the repeated operations while allowing the instructor to verify the roster.
-Reduced effort is an intended benefit, not a measured result of this proposal.
+Reduced effort is an intended benefit, not a measured comparative result.
+
+\subsection{Work Setting and Existing Procedure}
+The application is intended to support student IT assistants preparing individual
+forms for an instructor's class, including tests and peer-review forms.
+In the existing workflow, the assistant first consults
+the student attendance roster and identifies which class is taking place. This
+class context determines the appropriate Google Form template and destination
+in Google Drive. The assistant then creates individual copies, places them in
+the correct location, and renames them to match the students on the attendance
+list. Finally, the assistant assembles a Google Sheet containing each student's
+name and the corresponding Form link.
+
+This procedure combines a class-level configuration task with repeated
+student-level operations. Selecting the class, template and destination occurs
+before copying, while naming and link matching must remain consistent for every
+student. Completing a copy is therefore not the entire task: the resulting
+roster must also associate that copy with the intended student. A missing or
+misassociated link would leave the distribution artifact incomplete even if all
+of the Forms existed. These are workflow risks motivating the design, not a
+measured frequency of errors in the current process.
+
+On December 9, 2026, the project owner described the existing procedure as taking
+approximately 15--25 minutes, depending on class size and the speed of the
+student IT assistant. This is a practitioner-reported estimate rather than a
+timed baseline study. The owner reports that classes typically contain 20
+students, with sizes ranging from 5 to 30. These figures describe the intended
+work setting, not tested capacity or a measured class-size distribution. No
+observation count or matched manual trial was supplied. The account establishes
+the practical motivation for reducing
+repetitive preparation work, but it cannot establish a percentage time saving
+when compared with the separately recorded developer-operated application run.
+That run used 17 students, fewer than the reported typical class of 20; it does
+not establish runtime or reliability across the full 5--30-student range.
+
+\subsection{Intended Transition to Routine Use}
+The owner's goal is for the application to replace the existing preparation
+workflow in the future. Routine workplace adoption has not been established by
+the project tests. The implemented workflow retains the assistant's responsibility
+for choosing the correct class template and Drive destination; it does not infer
+the class from the screenshot. It also retains explicit review of the extracted
+attendance list before generating student resources.
+
+The proposed operational change is to replace repeated manual copying, renaming
+and link entry with approved batch generation, while keeping class selection
+and roster correction under human control. The output remains a Google Sheet
+with student names and corresponding Form links, consistent with the existing
+distribution artifact. This continuity is intended to limit changes to the
+surrounding classroom process, rather than introduce a new classroom platform.
+Whether other assistants can perform this workflow reliably with the written
+guide remains an evaluation question because the independent-operator study
+was not conducted.
 
 \subsection{Objective and Intended User}
 The intended operators are student IT staff supporting the instructor's class,

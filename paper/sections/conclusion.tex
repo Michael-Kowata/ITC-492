@@ -1,8 +1,19 @@
 \section{Conclusion and Future Work}
-The proposal defines a bounded automation task: transform visible participant
-names into a reviewed roster and independent student forms with matching links.
-Its main design commitments are an Apps Script sidebar upload, explicit human
-approval, stable entry identities, and recoverable creation of output resources.
-The next technical work is to establish the feasibility of screenshot extraction
-and Google integration through documented trials. Conclusions about accuracy,
-time savings, and reliability must wait for implementation and measurement.
+The implemented system connects screenshot extraction, explicit roster approval,
+individual Form creation, publication and link mapping within a Sheets-based
+workflow. Human review is central: the observed split attendance suffix shows
+why raw OCR should not directly determine the final student list. Stable entry
+identifiers preserve distinct same-name entries, while saved copy identifiers
+allow interrupted work to resume without recreating completed copies.
+
+The recorded evidence supports feasibility for the tested configuration. One
+developer-operated 17-student run completed in approximately 350 seconds with
+two manual edits. Small live trials checked response isolation, access and retry;
+mocked tests exercise additional failure paths. These results do not establish
+time savings, general recognition accuracy or independent usability.
+
+Future work should prioritize an independently observed operator study and a
+larger, privacy-reviewed set of screenshots. A matched manual-work baseline,
+stage-level timing, service-limit testing and an explicit long-term state-retention
+policy would improve the evaluation. Automatic reconciliation after an unknown
+creation outcome and concurrent operation remain outside the accepted scope.

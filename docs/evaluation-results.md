@@ -1,5 +1,24 @@
 # M6 Evaluation Results (#17)
 
+## Workplace Context Reported December 9, 2026
+
+The owner described the current manual workflow: consult attendance, identify
+the class, select its Form template and Drive destination, create and rename
+individual student copies, then assemble a Google Sheet of names and matching
+Form links. The reported duration is approximately 15-25 minutes, depending on
+class size and the student IT assistant's speed.
+
+The owner further reported a typical class size of 20 students and a range of
+5-30 students. These describe workplace expectations, not measured workload
+frequencies or validated application capacity. The timed run used 17 students;
+runtime and reliability across the full class-size range remain unmeasured.
+
+This is a practitioner estimate, not a measured comparison baseline. No matched
+manual trial, repeated observations or controlled manual timing was supplied.
+Do not calculate a percentage saving against the separate 5:50 developer run.
+Future replacement of the manual workflow is the intended use, not evidence of
+routine deployment or independent-operator acceptance.
+
 ## Developer-Operated Run: December 6, 2026
 
 Owner-reported fresh run using the existing cropped Zoom Participants screenshot

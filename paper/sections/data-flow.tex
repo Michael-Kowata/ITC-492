@@ -1,0 +1,87 @@
+\section{Data Flow and Resource Boundaries}
+\label{sec:data-flow}
+The system separates input extraction, human authorization and resource creation.
+Figure~\ref{fig:data-flow} summarizes the path through these boundaries. The
+arrows describe application data flow, not automatic authorization to share
+resources. Operator account access and the organization's template policy still
+apply to each relevant operation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{c}
+\fbox{\parbox{0.83\linewidth}{\centering
+Operator's computer: local Participants screenshot(s) and resource links}}\\[4pt]
+$\downarrow$\\[4pt]
+\fbox{\parbox{0.83\linewidth}{\centering
+Sheets sidebar $\rightarrow$ Apps Script $\rightarrow$ Cloud Vision\\
+Inline image request; OCR text returned to the workflow}}\\[4pt]
+$\downarrow$\\[4pt]
+\fbox{\parbox{0.83\linewidth}{\centering
+Control spreadsheet: editable staging roster\\
+Names, attendance, inclusion, source hints and stable entry IDs}}\\[4pt]
+$\downarrow$\quad Human correction and explicit approval\\[4pt]
+\fbox{\parbox{0.83\linewidth}{\centering
+Approved snapshot and saved run records\\
+Configuration, output identities and per-entry progress}}\\[4pt]
+$\downarrow$\\[4pt]
+\fbox{\parbox{0.83\linewidth}{\centering
+Destination Drive folder: output roster spreadsheet\\
+Generated subfolder: individual Forms copied from the template}}\\[4pt]
+$\downarrow$\\[4pt]
+\fbox{\parbox{0.83\linewidth}{\centering
+Roster rows: student names, responder URLs and completion status\\
+Staff distribute links under the existing classroom process}}
+\end{tabular}
+\caption{Implemented data flow. OCR proposes text; approval authorizes the
+reviewed roster for generation. The screenshot is not saved as a Drive file.}
+\label{fig:data-flow}
+\end{figure}
+
+\subsection{Input and Review Boundary}
+The screenshot begins on the operator's computer. Selecting an image is distinct
+from obtaining its recognized text: the application sends image content through
+the server-side OCR request, and the returned text becomes a candidate roster.
+Avoiding a Drive upload reduces the number of application-created artifacts, but
+does not keep the image on the local machine. Cloud processing remains part of
+the workflow, so cropping unnecessary information matters before submission.
+
+The staging sheet is intentionally editable. It holds the information needed to
+correct extraction rather than presenting the OCR output as an authoritative
+attendance record. The split in-person suffix in the recorded fixture illustrates
+this boundary: a visually plausible name can still carry incorrect attendance
+metadata. Inclusion and attendance therefore require review alongside spelling.
+An approval snapshot separates this changing draft from the entries authorized
+for output. Refreshing after an edit does not rewrite existing output resources.
+
+\subsection{Identity and Storage Boundary}
+Display names serve the operator, while entry IDs serve the application. Two
+students may share a name, and two separate runs may generate folders with the
+same visible title. Neither equality is sufficient to establish that the
+underlying resources are the same. Saved entry, Form and folder identifiers
+allow later requests to refer to specific objects without inferring identity
+from filenames. Renaming a student after generation is consequently not treated
+as permission to repurpose an existing run.
+
+The control spreadsheet and output spreadsheet have different responsibilities.
+The former supports preparation and review; the latter is the distribution
+artifact containing approved students and matching links. Student Forms are
+stored in a subfolder to keep those repeated resources separate from the roster.
+Document-scoped saved records track generation independently of the sidebar's
+current display. Closing or reopening the interface is not equivalent to deleting
+these records, and deleting files in Drive does not constitute a supported reset
+of application state.
+
+\subsection{Distribution and Lifecycle Boundary}
+Publication makes a generated Form available subject to its access policy, but
+does not automatically share the roster or destination folder. Staff remain
+responsible for distributing the appropriate links. Likewise, ordering in-person
+entries first affects preparation, not the time at which online students can
+respond. The application is not a testing-group scheduler.
+
+Cancellation and cleanup are separate operations. Canceling a review clears its
+active approval while retaining the staging tab and generated resources. The
+documented disposable cleanup procedure removes selected artifacts without
+clearing saved properties or retrying the deleted run. This preserves a clear
+distinction between abandoning preparation, removing test files and reconciling
+an interrupted creation attempt. Longer-term retention and automatic pruning
+remain limitations rather than implicit features of cancellation.

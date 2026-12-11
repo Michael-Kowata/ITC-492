@@ -1,0 +1,85 @@
+\section{Interrupted Generation and Recovery}
+\label{sec:recovery}
+Generating a roster of Forms requires several separate operations. A request
+can create a resource before a later configuration or spreadsheet update fails.
+Repeating the entire sequence without saved identities could therefore produce
+extra copies. Recovery is designed around what the application knows about each
+entry, not merely whether the sidebar displayed a success message.
+
+\subsection{Saved States and Operator Feedback}
+The implementation in \texttt{Forms.gs} retains a per-entry phase. Table~
+\ref{tab:recovery-states} explains these internal states and their significance.
+The user-facing progress summary groups known unfinished copies together rather
+than requiring the operator to interpret every internal phase.
+
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\textwidth}{l X}
+\hline
+\textbf{State} & \textbf{Meaning for recovery}\\
+\hline
+No record & Creation has not started for this entry.\\
+\texttt{creating} & An attempt was reserved; if its outcome remains unknown,
+automatic retry stops for inspection.\\
+\texttt{copied} & A copy ID is saved; remaining configuration can use that copy.\\
+\texttt{configured} & Configuration is saved; retry need not reconfigure a
+potentially live Form before completing publication and recording.\\
+\texttt{ready} & Completion was recorded; repeated generation skips the copy.\\
+\hline
+\end{tabularx}
+\caption{Saved per-entry states, summarized from the implementation. These are
+not claims that every transition was tested with live service failures.}
+\label{tab:recovery-states}
+\end{table}
+
+Check Form Progress reports recorded copies, saved copies unfinished and entries
+not started. It is a readout of saved generation progress, not a fresh audit of
+every Form's publication state or response count. A completed record does not
+prove that nobody later deleted or changed the resource manually. Inspection and
+retry also serve different purposes: checking progress does not create Forms;
+retry invokes the generation path after its guards are satisfied.
+
+Preserving a configured state is particularly important once students might
+have access. Reapplying initial configuration to a live Form could interfere
+with the state the operator expects to preserve. Reuse therefore means continuing
+known unfinished work, not rebuilding every copy from the template. Completed
+copies and their responses are left unchanged by repeated creation requests.
+
+\subsection{Recorded Three-Student Walkthrough}
+The November 30 owner-reported trial used three fictional students. A temporary
+test-only helper generated one student copy, leaving a deterministic interruption
+between requests. The progress summary reported one of three recorded, zero saved
+copies unfinished and two not started. This is distinct from a failure during a
+Google service call: the first copy had completed before work stopped.
+
+After a fictional response was submitted to the first copy, the operator selected
+Retry unfinished Forms. The owner confirmed three copies in total, the same ID
+and retained response for the first copy, and no additional subfolder. These
+observations support resumption from saved progress without repeating completed
+work. The helper was subsequently removed. A final progress-button recheck after
+this particular retry was not reported; the resulting copies and preserved
+response are the recorded evidence, not an invented final screenshot.
+
+In a separate partial run, a student name was changed after one copy existed.
+Refreshing disabled generation and progress controls pending renewed approval;
+the original single copy remained. In an earlier reapproval attempt, output
+creation rejected entries differing from the saved output attempt. Together,
+these observations demonstrate why approval and retry cannot be treated as
+independent shortcuts: a changed draft is not the same authorized run.
+
+\subsection{Unknown Outcomes and Limits of Verification}
+If a creation attempt succeeds remotely but its identifier is not safely
+recorded, the application may be unable to identify the created resource with
+confidence. Matching a filename is insufficient because names are not unique.
+Rather than guess, the application blocks automatic retry and requests maintainer
+inspection of Drive and saved state. It does not automatically adopt unidentified
+files or provide a reset button that discards this uncertainty.
+
+Mocked tests cover additional failures around reservation, copy-ID persistence,
+configured-state persistence, publication and Sheet writes. These checks can
+exercise branches consistently, but do not establish the behavior of every
+real service outage or execution timeout. The live trial establishes the narrower
+between-requests case. The distinction prevents the successful three-student
+retry from being presented as universal fault tolerance. Source procedures and
+historical results are retained in \texttt{docs/recovery-trial.md}; the current
+operator instructions are in \texttt{docs/operator-guide.md}.
